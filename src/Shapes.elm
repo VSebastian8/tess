@@ -80,6 +80,15 @@ square =
     }
 
 
+pentagon : Polygon
+pentagon =
+    { lengths = [ 1, 1, 1, 1, 1 ]
+    , angles = [ 108, 108, 108, 108, 108 ]
+    , rotation = 0
+    , origin = { x = 0, y = 0 }
+    }
+
+
 hexagon : Polygon
 hexagon =
     { lengths = [ 1, 1, 1, 1, 1, 1 ]

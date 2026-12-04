@@ -14,6 +14,7 @@ fractalTesselations =
     , ( "Kuvina Star", kuvinaStarTess )
     , ( "Hexagonal Recursion", hexagonalRecursionTess )
     , ( "Turtle Shell", turtleShellTess )
+    , ( "Regular Pentagonal", regularPentagonalTess )
     ]
 
 
@@ -348,4 +349,86 @@ kuvinaStarTess =
         , open = [ eqi ]
         , size = 170
         , margin = ( 1, 1 )
+    }
+
+
+regularPentagonalTess : Tess
+regularPentagonalTess =
+    let
+        rows =
+            { r
+                | anchor = pen
+                , additions =
+                    [ pen |> tr { x = (pen |> pt 2).x * 2 - 1, y = 0 }
+                    , pen |> tr { x = -(pen |> pt 2).x * 2 + 1, y = 0 }
+                    ]
+                , rotatable = False
+                , bounds = ( { x = -2, y = 0 }, { x = 5, y = 2 } )
+            }
+
+        down =
+            let
+                small =
+                    { pen | col = Ternary } |> sc (((pen |> pt 2).x * 2 - 2) / ((pen |> pt 2).x * 2 - 1))
+            in
+            { r
+                | anchor = pen
+                , additions =
+                    [ { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 1)
+                    , small |> tr { x = 1, y = 0 } |> tr (small |> pt 4 |> neg)
+                    ]
+                , rotatable = False
+                , bounds = ( { x = -0.5, y = -2 }, { x = 2, y = 4 } )
+            }
+
+        up =
+            { r
+                | anchor = pen
+                , additions =
+                    [ { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 3) |> tr (pen |> pt 2)
+                    ]
+                , rotatable = False
+                , bounds = ( { x = 0, y = -0.5 }, { x = 2, y = 4 } )
+            }
+
+        down2 =
+            { r
+                | anchor = { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 1)
+                , additions =
+                    [ pen
+                    ]
+                , rotatable = False
+                , bounds = ( { x = -0.5, y = -2 }, { x = 2, y = 4 } )
+            }
+
+        up2 =
+            { r
+                | anchor = { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 3) |> tr (pen |> pt 2)
+                , additions =
+                    [ pen
+                    ]
+                , rotatable = False
+                , bounds = ( { x = 0, y = -0.5 }, { x = 2, y = 4 } )
+            }
+
+        fractal =
+            { r
+                | anchor = { pen | col = Ternary }
+                , additions =
+                    [ { pen | col = Ternary } |> sz 2 |> sc 0.5
+                    , { pen | col = Ternary } |> rto 180 |> tr (pen |> pt 3) |> sc (sin (degrees 36)) |> tr (pen |> pt 3)
+                    , { pen | col = Ternary } |> rto 180 |> tr { x = 0.5, y = 0 } |> sc 0.45 |> tr { x = 0.5, y = 0 }
+                    ]
+                , rotatable = True
+                , subdivide = True
+                , fragment = 0.05
+                , bounds = ( { x = -1, y = 0 }, { x = 2, y = 2.5 } )
+            }
+    in
+    { t
+        | rules = [ rows, down, up, down2, up2, fractal ]
+        , open =
+            [ pen ]
+        , size = 100
+        , margin = ( 3, 3 )
     }

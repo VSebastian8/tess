@@ -353,6 +353,11 @@ eqi =
     { poly = equilateral, col = Primary, centre = { x = 0.5, y = sqrt 3 / 6 }, dist = sqrt 3 / 6, scale = 1 }
 
 
+pen : PC
+pen =
+    { poly = pentagon, col = Primary, centre = { x = 0.5, y = 0.5 * tan (degrees 54) }, dist = 0.5 * tan (degrees 54), scale = 1 }
+
+
 hex : PC
 hex =
     { poly = hexagon, col = Primary, centre = { x = 0.5, y = 0.86 }, dist = 0.86, scale = 1 } |> rt { x = 0, y = 0 } 30
