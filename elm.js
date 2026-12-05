@@ -762,7 +762,7 @@ ${indent.repeat(level)}}`;
   var WEBSOCKET_TOKEN = "58a76f4b-af4c-4e52-b041-91b8c725ed4a";
   var TARGET_NAME = "Main";
   var INITIAL_ELM_COMPILED_TIMESTAMP = Number(
-    "1796458528883"
+    "1796480726256"
   );
   var ORIGINAL_COMPILATION_MODE = "standard";
   var ORIGINAL_BROWSER_UI_POSITION = "BottomLeft";
@@ -10124,19 +10124,26 @@ var $author$project$Shapes$prism = {
 		[90, 120, 120, 120, 90]),
 	lengths: _List_fromArray(
 		[
+			(((2 * $elm$core$Basics$cos(
+			$elm$core$Basics$degrees(30))) * $elm$core$Basics$sqrt(2)) * 2) * $elm$core$Basics$cos(
+			$elm$core$Basics$degrees(75)),
 			1,
-			1,
-			1 / (2 * $elm$core$Basics$cos(
-			$elm$core$Basics$degrees(30))),
-			1 / (2 * $elm$core$Basics$cos(
-			$elm$core$Basics$degrees(30))),
+			($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+			$elm$core$Basics$degrees(75)),
+			($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+			$elm$core$Basics$degrees(75)),
 			1
 		]),
 	origin: {x: 0, y: 0},
 	rotation: 0
 };
 var $author$project$Rules$pri = {
-	centre: {x: 0.5, y: 0.5},
+	centre: {
+		x: (($elm$core$Basics$cos(
+			$elm$core$Basics$degrees(30)) * $elm$core$Basics$sqrt(2)) * 2) * $elm$core$Basics$cos(
+			$elm$core$Basics$degrees(75)),
+		y: 0.5
+	},
 	col: $author$project$Util$Primary,
 	dist: 0.5,
 	poly: $author$project$Shapes$prism,
@@ -10308,13 +10315,13 @@ var $author$project$RuleBased$Fractal$kuvinaStarTess = function () {
 						A2($author$project$Rules$pt, 1.5, bigO),
 						A2(
 							$author$project$Rules$sc,
-							sca,
+							(sca * 1) / A2($author$project$Rules$pt, 1, $author$project$Rules$pri).x,
 							A2(
 								$author$project$Rules$rto,
 								180,
 								_Utils_update(
 									$author$project$Rules$pri,
-									{col: $author$project$Util$Ternary}))))),
+									{col: $author$project$Util$Primary}))))),
 					A2(
 					$author$project$Rules$tr,
 					A2(
@@ -12855,7 +12862,7 @@ var $author$project$RuleBased$Laves$prismaticPentagonalTess = function () {
 				[
 					A2(
 					$author$project$Rules$tr,
-					{x: 1, y: 0},
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
 					A2($author$project$Rules$rto, 180, $author$project$Rules$pri))
 				]),
 			anchor: _Utils_update(
@@ -12872,7 +12879,7 @@ var $author$project$RuleBased$Laves$prismaticPentagonalTess = function () {
 				[
 					A2(
 					$author$project$Rules$tr,
-					{x: 1, y: 0},
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
 					A2(
 						$author$project$Rules$rto,
 						180,
@@ -12892,13 +12899,14 @@ var $author$project$RuleBased$Laves$prismaticPentagonalTess = function () {
 				[
 					A2(
 					$author$project$Rules$tr,
-					{x: -1, y: 0},
+					$author$project$Util$neg(
+						A2($author$project$Rules$pt, 1, $author$project$Rules$pri)),
 					_Utils_update(
 						$author$project$Rules$pri,
 						{col: $author$project$Util$Ternary})),
 					A2(
 					$author$project$Rules$tr,
-					{x: 1, y: 0},
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
 					_Utils_update(
 						$author$project$Rules$pri,
 						{col: $author$project$Util$Ternary}))
@@ -12907,8 +12915,8 @@ var $author$project$RuleBased$Laves$prismaticPentagonalTess = function () {
 				$author$project$Rules$pri,
 				{col: $author$project$Util$Secondary}),
 			bounds: _Utils_Tuple2(
-				{x: -1, y: 0},
-				{x: 3, y: 1.5})
+				{x: -1.5, y: 0},
+				{x: 4, y: 1.5})
 		});
 	var prism2 = _Utils_update(
 		$author$project$Rules$r,
@@ -12917,19 +12925,20 @@ var $author$project$RuleBased$Laves$prismaticPentagonalTess = function () {
 				[
 					A2(
 					$author$project$Rules$tr,
-					{x: -1, y: 0},
+					$author$project$Util$neg(
+						A2($author$project$Rules$pt, 1, $author$project$Rules$pri)),
 					$author$project$Rules$pri),
 					A2(
 					$author$project$Rules$tr,
-					{x: 1, y: 0},
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
 					$author$project$Rules$pri)
 				]),
 			anchor: _Utils_update(
 				$author$project$Rules$pri,
 				{col: $author$project$Util$Quart}),
 			bounds: _Utils_Tuple2(
-				{x: -1, y: 0},
-				{x: 3, y: 1.5})
+				{x: -1.5, y: 0},
+				{x: 4, y: 1.5})
 		});
 	var prism1 = _Utils_update(
 		$author$project$Rules$r,
@@ -12938,21 +12947,22 @@ var $author$project$RuleBased$Laves$prismaticPentagonalTess = function () {
 				[
 					A2(
 					$author$project$Rules$tr,
-					{x: -1, y: 0},
+					$author$project$Util$neg(
+						A2($author$project$Rules$pt, 1, $author$project$Rules$pri)),
 					_Utils_update(
 						$author$project$Rules$pri,
 						{col: $author$project$Util$Quart})),
 					A2(
 					$author$project$Rules$tr,
-					{x: 1, y: 0},
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
 					_Utils_update(
 						$author$project$Rules$pri,
 						{col: $author$project$Util$Quart}))
 				]),
 			anchor: $author$project$Rules$pri,
 			bounds: _Utils_Tuple2(
-				{x: -1, y: 0},
-				{x: 3, y: 1.5})
+				{x: -1.5, y: 0},
+				{x: 4, y: 1.5})
 		});
 	var down2 = _Utils_update(
 		$author$project$Rules$r,
@@ -12961,7 +12971,7 @@ var $author$project$RuleBased$Laves$prismaticPentagonalTess = function () {
 				[
 					A2(
 					$author$project$Rules$tr,
-					{x: 1, y: 1},
+					A2($author$project$Rules$pt, 2, $author$project$Rules$pri),
 					A2(
 						$author$project$Rules$tr,
 						A2($author$project$Rules$pt, 3, $author$project$Rules$pri),
@@ -12981,7 +12991,7 @@ var $author$project$RuleBased$Laves$prismaticPentagonalTess = function () {
 				[
 					A2(
 					$author$project$Rules$tr,
-					{x: 1, y: 1},
+					A2($author$project$Rules$pt, 2, $author$project$Rules$pri),
 					A2(
 						$author$project$Rules$tr,
 						A2($author$project$Rules$pt, 3, $author$project$Rules$pri),
@@ -13985,6 +13995,218 @@ var $author$project$RuleBased$Laves$lavesTesselations = _List_fromArray(
 		_Utils_Tuple2('Cairo Pentagonal', $author$project$RuleBased$Laves$cairoPentagonalTess),
 		_Utils_Tuple2('Floret Pentagonal', $author$project$RuleBased$Laves$floretPentagonalTess),
 		_Utils_Tuple2('Prismatic Pentagonal', $author$project$RuleBased$Laves$prismaticPentagonalTess)
+	]);
+var $author$project$RuleBased$Pentagonal$threeIsoTess = function () {
+	var petal = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$rto,
+					-60,
+					A2(
+						$author$project$Rules$sc,
+						($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+							$elm$core$Basics$degrees(75)),
+						_Utils_update(
+							$author$project$Rules$flr,
+							{col: $author$project$Util$Ternary}))),
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						4,
+						A2(
+							$author$project$Rules$sc,
+							($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+								$elm$core$Basics$degrees(75)),
+							$author$project$Rules$flr)),
+					A2($author$project$Rules$st, 3, $author$project$Rules$pri))
+				]),
+			anchor: A2(
+				$author$project$Rules$sc,
+				($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+					$elm$core$Basics$degrees(75)),
+				_Utils_update(
+					$author$project$Rules$flr,
+					{col: $author$project$Util$Ternary})),
+			bounds: _Utils_Tuple2(
+				{x: -1, y: 0},
+				{x: 3, y: 3}),
+			rotatable: true
+		});
+	var down = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
+					A2($author$project$Rules$rto, 180, $author$project$Rules$pri))
+				]),
+			anchor: $author$project$Rules$pri,
+			bounds: _Utils_Tuple2(
+				{x: 0, y: -1.2},
+				{x: 1.5, y: 2.5}),
+			rotatable: true
+		});
+	var crowd = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 4, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						-150,
+						_Utils_update(
+							$author$project$Rules$car,
+							{col: $author$project$Util$Secondary}))),
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						1,
+						A2($author$project$Rules$rto, -30, $author$project$Rules$car)),
+					A2(
+						$author$project$Rules$tr,
+						A2($author$project$Rules$pt, 2, $author$project$Rules$pri),
+						A2(
+							$author$project$Rules$rto,
+							150,
+							_Utils_update(
+								$author$project$Rules$car,
+								{col: $author$project$Util$Secondary})))),
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 4, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$sc,
+						($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+							$elm$core$Basics$degrees(75)),
+						A2(
+							$author$project$Rules$rto,
+							-30,
+							A2(
+								$author$project$Rules$st,
+								3,
+								_Utils_update(
+									$author$project$Rules$flr,
+									{col: $author$project$Util$Ternary})))))
+				]),
+			anchor: $author$project$Rules$pri,
+			bounds: _Utils_Tuple2(
+				{x: -1.35, y: 0},
+				{x: 4, y: 2}),
+			rotatable: true
+		});
+	return _Utils_update(
+		$author$project$Rules$t,
+		{
+			margin: _Utils_Tuple2(1, 1),
+			open: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$sc,
+					($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+						$elm$core$Basics$degrees(75)),
+					_Utils_update(
+						$author$project$Rules$flr,
+						{col: $author$project$Util$Ternary}))
+				]),
+			rules: _List_fromArray(
+				[down, crowd, petal]),
+			size: 15
+		});
+}();
+var $author$project$RuleBased$Pentagonal$twoIsoTess = function () {
+	var turn = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					{
+						x: 0,
+						y: 1 + A2($author$project$Rules$pt, 1, $author$project$Rules$pri).x
+					},
+					A2(
+						$author$project$Rules$tr,
+						A2($author$project$Rules$pt, 3, $author$project$Rules$pri),
+						A2($author$project$Rules$rto, 90, $author$project$Rules$pri)))
+				]),
+			anchor: $author$project$Rules$pri,
+			bounds: _Utils_Tuple2(
+				{x: 0, y: 0},
+				{x: 1, y: 4}),
+			rotatable: true
+		});
+	var down = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
+					A2($author$project$Rules$rto, 180, $author$project$Rules$pri))
+				]),
+			anchor: $author$project$Rules$pri,
+			bounds: _Utils_Tuple2(
+				{x: 0, y: -1},
+				{x: 1, y: 3}),
+			rotatable: true
+		});
+	var crown = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 4, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						-30,
+						_Utils_update(
+							$author$project$Rules$car,
+							{col: $author$project$Util$Secondary}))),
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 3, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						30,
+						_Utils_update(
+							$author$project$Rules$car,
+							{col: $author$project$Util$Ternary})))
+				]),
+			anchor: $author$project$Rules$pri,
+			bounds: _Utils_Tuple2(
+				{x: 0, y: 0},
+				{x: 1, y: 3}),
+			rotatable: true
+		});
+	return _Utils_update(
+		$author$project$Rules$t,
+		{
+			margin: _Utils_Tuple2(3, 3),
+			open: _List_fromArray(
+				[$author$project$Rules$pri]),
+			rules: _List_fromArray(
+				[down, crown, turn]),
+			size: 25
+		});
+}();
+var $author$project$RuleBased$Pentagonal$pentagonalTesselations = _List_fromArray(
+	[
+		_Utils_Tuple2('2 Isohedral', $author$project$RuleBased$Pentagonal$twoIsoTess),
+		_Utils_Tuple2('3 Isohedral', $author$project$RuleBased$Pentagonal$threeIsoTess)
 	]);
 var $author$project$RuleBased$Regular$hexagonalFlowerTess = function () {
 	var fill4 = _Utils_update(
@@ -16123,7 +16345,8 @@ var $author$project$Main$categoryTessellations = _List_fromArray(
 		_Utils_Tuple2('Isogonal', $author$project$RuleBased$Isogonal$isogonalTesselations),
 		_Utils_Tuple2('Semiregular', $author$project$RuleBased$Semiregular$semiregularTesselations),
 		_Utils_Tuple2('Laves', $author$project$RuleBased$Laves$lavesTesselations),
-		_Utils_Tuple2('Fractal', $author$project$RuleBased$Fractal$fractalTesselations)
+		_Utils_Tuple2('Fractal', $author$project$RuleBased$Fractal$fractalTesselations),
+		_Utils_Tuple2('Pentagonal', $author$project$RuleBased$Pentagonal$pentagonalTesselations)
 	]);
 var $author$project$Main$tessellations = A2($elm$core$List$concatMap, $elm$core$Tuple$second, $author$project$Main$categoryTessellations);
 var $author$project$Main$tessDict = $elm$core$Dict$fromList($author$project$Main$tessellations);

@@ -325,7 +325,7 @@ kuvinaStarTess =
                 , additions =
                     [ rho |> rto -90 |> sc rL |> sc sca |> tr (rho |> rto -90 |> sc rL |> sc sca |> pt 3 |> neg)
                     , rho |> rto -150 |> sc rL |> sc sca |> tr { x = 0, y = sca * rL }
-                    , { pri | col = Ternary } |> rto 180 |> sc sca |> tr (bigO |> pt 1.5) |> tr { x = sca / 2, y = 0 }
+                    , { pri | col = Primary } |> rto 180 |> sc (sca * 1 / (pt 1 pri).x) |> tr (bigO |> pt 1.5) |> tr { x = sca / 2, y = 0 }
                     , { eqi | col = Secondary } |> rto -90 |> sc tS |> tr (rho |> rto -150 |> sc rL |> sc sca |> pt 1)
                     , { eqi | col = Secondary } |> rto -30 |> sc tS |> tr (rho |> rto -30 |> sc rL |> sc sca |> pt 1)
                     , { pen1 | col = Quart } |> rto -30 |> tr (bigO |> pt 2) |> tr (ois |> rto 180 |> pt 2) |> tr { x = 1, y = 0 }

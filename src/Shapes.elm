@@ -190,7 +190,7 @@ cairo =
 
 prism : Polygon
 prism =
-    { lengths = [ 1, 1, 1 / (2 * cos (degrees 30)), 1 / (2 * cos (degrees 30)), 1 ]
+    { lengths = [ 2 * cos (degrees 30) * sqrt 2 * 2 * cos (degrees 75), 1, sqrt 2 * 2 * cos (degrees 75), sqrt 2 * 2 * cos (degrees 75), 1 ]
     , angles = [ 90, 120, 120, 120, 90 ]
     , rotation = 0
     , origin = { x = 0, y = 0 }

@@ -453,57 +453,57 @@ prismaticPentagonalTess =
             { r
                 | anchor = pri
                 , additions =
-                    [ { pri | col = Quart } |> tr { x = -1, y = 0 }
-                    , { pri | col = Quart } |> tr { x = 1, y = 0 }
+                    [ { pri | col = Quart } |> tr (pri |> pt 1 |> neg)
+                    , { pri | col = Quart } |> tr (pri |> pt 1)
                     ]
-                , bounds = ( { x = -1, y = 0 }, { x = 3, y = 1.5 } )
+                , bounds = ( { x = -1.5, y = 0 }, { x = 4, y = 1.5 } )
             }
 
         prism2 =
             { r
                 | anchor = { pri | col = Quart }
                 , additions =
-                    [ pri |> tr { x = -1, y = 0 }
-                    , pri |> tr { x = 1, y = 0 }
+                    [ pri |> tr (pri |> pt 1 |> neg)
+                    , pri |> tr (pri |> pt 1)
                     ]
-                , bounds = ( { x = -1, y = 0 }, { x = 3, y = 1.5 } )
+                , bounds = ( { x = -1.5, y = 0 }, { x = 4, y = 1.5 } )
             }
 
         prism3 =
             { r
                 | anchor = { pri | col = Secondary }
                 , additions =
-                    [ { pri | col = Ternary } |> tr { x = -1, y = 0 }
-                    , { pri | col = Ternary } |> tr { x = 1, y = 0 }
+                    [ { pri | col = Ternary } |> tr (pri |> pt 1 |> neg)
+                    , { pri | col = Ternary } |> tr (pri |> pt 1)
                     ]
-                , bounds = ( { x = -1, y = 0 }, { x = 3, y = 1.5 } )
+                , bounds = ( { x = -1.5, y = 0 }, { x = 4, y = 1.5 } )
             }
 
         up1 =
             { r
                 | anchor = pri
-                , additions = [ { pri | col = Secondary } |> rto 180 |> tr { x = 1, y = 0 } ]
+                , additions = [ { pri | col = Secondary } |> rto 180 |> tr (pri |> pt 1) ]
                 , bounds = ( { x = 0, y = -1.5 }, { x = 1, y = 3 } )
             }
 
         down1 =
             { r
                 | anchor = pri
-                , additions = [ { pri | col = Secondary } |> rto 180 |> tr (pri |> pt 3) |> tr { x = 1, y = 1 } ]
+                , additions = [ { pri | col = Secondary } |> rto 180 |> tr (pri |> pt 3) |> tr (pri |> pt 2) ]
                 , bounds = ( { x = -0.3, y = -0.3 }, { x = 2, y = 3 } )
             }
 
         up2 =
             { r
                 | anchor = { pri | col = Secondary }
-                , additions = [ pri |> rto 180 |> tr { x = 1, y = 0 } ]
+                , additions = [ pri |> rto 180 |> tr (pri |> pt 1) ]
                 , bounds = ( { x = 0, y = -1.5 }, { x = 1, y = 3 } )
             }
 
         down2 =
             { r
                 | anchor = { pri | col = Secondary }
-                , additions = [ pri |> rto 180 |> tr (pri |> pt 3) |> tr { x = 1, y = 1 } ]
+                , additions = [ pri |> rto 180 |> tr (pri |> pt 3) |> tr (pri |> pt 2) ]
                 , bounds = ( { x = -0.3, y = -0.3 }, { x = 2, y = 3 } )
             }
     in

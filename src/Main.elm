@@ -9,6 +9,7 @@ import Html.Keyed
 import RuleBased.Fractal exposing (fractalTesselations)
 import RuleBased.Isogonal exposing (isogonalTesselations)
 import RuleBased.Laves exposing (lavesTesselations)
+import RuleBased.Pentagonal exposing (pentagonalTesselations)
 import RuleBased.Regular exposing (regularTesselations)
 import RuleBased.Semiregular exposing (semiregularTesselations)
 import Rules exposing (..)
@@ -206,7 +207,7 @@ view model =
 
 categoryTessellations : List ( String, List ( String, Tess ) )
 categoryTessellations =
-    [ ( "Regular", regularTesselations ), ( "Isogonal", isogonalTesselations ), ( "Semiregular", semiregularTesselations ), ( "Laves", lavesTesselations ), ( "Fractal", fractalTesselations ) ]
+    [ ( "Regular", regularTesselations ), ( "Isogonal", isogonalTesselations ), ( "Semiregular", semiregularTesselations ), ( "Laves", lavesTesselations ), ( "Fractal", fractalTesselations ), ( "Pentagonal", pentagonalTesselations ) ]
 
 
 tessellations : List ( String, Tess )

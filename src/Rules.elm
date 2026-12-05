@@ -432,7 +432,7 @@ flr =
 
 pri : PC
 pri =
-    { poly = prism, col = Primary, centre = { x = 0.5, y = 0.5 }, dist = 0.5, scale = 1 }
+    { poly = prism, col = Primary, centre = { x = cos (degrees 30) * sqrt 2 * 2 * cos (degrees 75), y = 0.5 }, dist = 0.5, scale = 1 }
 
 
 rect : PC
