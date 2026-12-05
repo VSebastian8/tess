@@ -15,6 +15,7 @@ fractalTesselations =
     , ( "Hexagonal Recursion", hexagonalRecursionTess )
     , ( "Turtle Shell", turtleShellTess )
     , ( "Regular Pentagonal", regularPentagonalTess )
+    , ( "Golden Spiral", goldenSpiralTess )
     ]
 
 
@@ -422,7 +423,7 @@ regularPentagonalTess =
                 , rotatable = True
                 , subdivide = True
                 , fragment = 0.05
-                , bounds = ( { x = -1, y = 0 }, { x = 2, y = 2.5 } )
+                , bounds = ( { x = -0.5, y = -0.35 }, { x = 2, y = 2.5 } )
             }
     in
     { t
@@ -430,5 +431,41 @@ regularPentagonalTess =
         , open =
             [ pen ]
         , size = 100
+        , margin = ( 3, 3 )
+    }
+
+
+goldenSpiralTess : Tess
+goldenSpiralTess =
+    let
+        grow =
+            { r
+                | anchor = rect
+                , additions =
+                    [ rect |> sc 2 |> tr { x = -1.618 / 2, y = -0.5 }
+                    , { rect | col = Ternary }
+                    ]
+                , subdivide = True
+                , bounds = ( { x = -1.618 / 2, y = -0.5 }, { x = 1.618 * 2, y = 2 } )
+            }
+
+        spiral =
+            { r
+                | anchor = { rect | col = Ternary }
+                , additions =
+                    [ { squ | col = Ternary }
+                    , { rect | col = Ternary } |> rto 90 |> sc (1 / 1.618) |> tr { x = 1, y = 1 }
+                    ]
+                , rotatable = True
+                , fragment = 0.5
+                , subdivide = True
+                , bounds = ( { x = 0, y = 0 }, { x = 1.618, y = 1 } )
+            }
+    in
+    { t
+        | rules = [ grow, spiral ]
+        , open =
+            [ rect ]
+        , size = 10
         , margin = ( 3, 3 )
     }

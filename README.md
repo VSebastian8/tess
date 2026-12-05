@@ -8,6 +8,8 @@ Website deployed [here - Tess](https://vsebastian8.github.io/tess/)
 
 Inspiration: [The Sacred Geometry of Tilings](https://www.youtube.com/watch?v=wiWEP5Kf8sk&t=398s)
 
+Run locally with `npx elm-watch hot`
+
 ## Regular Tilings
 
 |                                                      |                                                         |                                                       |

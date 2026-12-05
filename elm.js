@@ -762,7 +762,7 @@ ${indent.repeat(level)}}`;
   var WEBSOCKET_TOKEN = "58a76f4b-af4c-4e52-b041-91b8c725ed4a";
   var TARGET_NAME = "Main";
   var INITIAL_ELM_COMPILED_TIMESTAMP = Number(
-    "1796416367548"
+    "1796458528883"
   );
   var ORIGINAL_COMPILATION_MODE = "standard";
   var ORIGINAL_BROWSER_UI_POSITION = "BottomLeft";
@@ -9905,6 +9905,83 @@ var $author$project$RuleBased$Fractal$floretFractalTess = function () {
 			size: 25
 		});
 }();
+var $author$project$Shapes$rectangle = {
+	angles: _List_fromArray(
+		[90, 90, 90, 90]),
+	lengths: _List_fromArray(
+		[1.618, 1, 1.618, 1]),
+	origin: {x: 0, y: 0},
+	rotation: 0
+};
+var $author$project$Rules$rect = {
+	centre: {x: 1.618 / 2, y: 0.5},
+	col: $author$project$Util$Primary,
+	dist: 0.5,
+	poly: $author$project$Shapes$rectangle,
+	scale: 1
+};
+var $author$project$RuleBased$Fractal$goldenSpiralTess = function () {
+	var spiral = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					_Utils_update(
+					$author$project$Rules$squ,
+					{col: $author$project$Util$Ternary}),
+					A2(
+					$author$project$Rules$tr,
+					{x: 1, y: 1},
+					A2(
+						$author$project$Rules$sc,
+						1 / 1.618,
+						A2(
+							$author$project$Rules$rto,
+							90,
+							_Utils_update(
+								$author$project$Rules$rect,
+								{col: $author$project$Util$Ternary}))))
+				]),
+			anchor: _Utils_update(
+				$author$project$Rules$rect,
+				{col: $author$project$Util$Ternary}),
+			bounds: _Utils_Tuple2(
+				{x: 0, y: 0},
+				{x: 1.618, y: 1}),
+			fragment: 0.5,
+			rotatable: true,
+			subdivide: true
+		});
+	var grow = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					{x: (-1.618) / 2, y: -0.5},
+					A2($author$project$Rules$sc, 2, $author$project$Rules$rect)),
+					_Utils_update(
+					$author$project$Rules$rect,
+					{col: $author$project$Util$Ternary})
+				]),
+			anchor: $author$project$Rules$rect,
+			bounds: _Utils_Tuple2(
+				{x: (-1.618) / 2, y: -0.5},
+				{x: 1.618 * 2, y: 2}),
+			subdivide: true
+		});
+	return _Utils_update(
+		$author$project$Rules$t,
+		{
+			margin: _Utils_Tuple2(3, 3),
+			open: _List_fromArray(
+				[$author$project$Rules$rect]),
+			rules: _List_fromArray(
+				[grow, spiral]),
+			size: 10
+		});
+}();
 var $author$project$Shapes$hexagon = {
 	angles: _List_fromArray(
 		[120, 120, 120, 120, 120, 120]),
@@ -10549,7 +10626,7 @@ var $author$project$RuleBased$Fractal$regularPentagonalTess = function () {
 				$author$project$Rules$pen,
 				{col: $author$project$Util$Ternary}),
 			bounds: _Utils_Tuple2(
-				{x: -1, y: 0},
+				{x: -0.5, y: -0.35},
 				{x: 2, y: 2.5}),
 			fragment: 0.05,
 			rotatable: true,
@@ -10974,7 +11051,8 @@ var $author$project$RuleBased$Fractal$fractalTesselations = _List_fromArray(
 		_Utils_Tuple2('Kuvina Star', $author$project$RuleBased$Fractal$kuvinaStarTess),
 		_Utils_Tuple2('Hexagonal Recursion', $author$project$RuleBased$Fractal$hexagonalRecursionTess),
 		_Utils_Tuple2('Turtle Shell', $author$project$RuleBased$Fractal$turtleShellTess),
-		_Utils_Tuple2('Regular Pentagonal', $author$project$RuleBased$Fractal$regularPentagonalTess)
+		_Utils_Tuple2('Regular Pentagonal', $author$project$RuleBased$Fractal$regularPentagonalTess),
+		_Utils_Tuple2('Golden Spiral', $author$project$RuleBased$Fractal$goldenSpiralTess)
 	]);
 var $author$project$Rules$hexv = {
 	centre: {x: 0.5, y: 0.86},

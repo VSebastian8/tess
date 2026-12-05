@@ -228,3 +228,12 @@ convexHexa =
     , rotation = 20
     , origin = { x = 0, y = 0 }
     }
+
+
+rectangle : Polygon
+rectangle =
+    { lengths = [ 1.618, 1, 1.618, 1 ]
+    , angles = [ 90, 90, 90, 90 ]
+    , rotation = 0
+    , origin = { x = 0, y = 0 }
+    }

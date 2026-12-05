@@ -433,3 +433,8 @@ flr =
 pri : PC
 pri =
     { poly = prism, col = Primary, centre = { x = 0.5, y = 0.5 }, dist = 0.5, scale = 1 }
+
+
+rect : PC
+rect =
+    { poly = rectangle, col = Primary, centre = { x = 1.618 / 2, y = 0.5 }, dist = 0.5, scale = 1 }
