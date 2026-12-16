@@ -762,7 +762,7 @@ ${indent.repeat(level)}}`;
   var WEBSOCKET_TOKEN = "58a76f4b-af4c-4e52-b041-91b8c725ed4a";
   var TARGET_NAME = "Main";
   var INITIAL_ELM_COMPILED_TIMESTAMP = Number(
-    "1796480726256"
+    "1797412156252"
   );
   var ORIGINAL_COMPILATION_MODE = "standard";
   var ORIGINAL_BROWSER_UI_POSITION = "BottomLeft";
@@ -13996,6 +13996,501 @@ var $author$project$RuleBased$Laves$lavesTesselations = _List_fromArray(
 		_Utils_Tuple2('Floret Pentagonal', $author$project$RuleBased$Laves$floretPentagonalTess),
 		_Utils_Tuple2('Prismatic Pentagonal', $author$project$RuleBased$Laves$prismaticPentagonalTess)
 	]);
+var $author$project$RuleBased$Pentagonal$fiveIsoTess = function () {
+	var split = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 2, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						90,
+						A2(
+							$author$project$Rules$st,
+							3,
+							_Utils_update(
+								$author$project$Rules$car,
+								{col: $author$project$Util$Ternary})))),
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 3, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						30,
+						A2(
+							$author$project$Rules$st,
+							3,
+							_Utils_update(
+								$author$project$Rules$pri,
+								{col: $author$project$Util$Secondary}))))
+				]),
+			anchor: _Utils_update(
+				$author$project$Rules$pri,
+				{col: $author$project$Util$Secondary}),
+			bounds: _Utils_Tuple2(
+				{x: 0, y: 0},
+				{x: 2.5, y: 2.5})
+		});
+	var petal = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$rto,
+					-60,
+					A2(
+						$author$project$Rules$sc,
+						($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+							$elm$core$Basics$degrees(75)),
+						$author$project$Rules$flr)),
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						4,
+						A2(
+							$author$project$Rules$sc,
+							($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+								$elm$core$Basics$degrees(75)),
+							$author$project$Rules$flr)),
+					A2(
+						$author$project$Rules$st,
+						3,
+						_Utils_update(
+							$author$project$Rules$pri,
+							{col: $author$project$Util$Ternary})))
+				]),
+			anchor: A2(
+				$author$project$Rules$sc,
+				($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+					$elm$core$Basics$degrees(75)),
+				$author$project$Rules$flr),
+			bounds: _Utils_Tuple2(
+				{x: -1, y: 0},
+				{x: 3, y: 3})
+		});
+	var down2 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						180,
+						_Utils_update(
+							$author$project$Rules$pri,
+							{col: $author$project$Util$Secondary})))
+				]),
+			anchor: _Utils_update(
+				$author$project$Rules$pri,
+				{col: $author$project$Util$Ternary}),
+			bounds: _Utils_Tuple2(
+				{x: 0, y: -1.2},
+				{x: 1.5, y: 2.5})
+		});
+	var down1 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						180,
+						_Utils_update(
+							$author$project$Rules$pri,
+							{col: $author$project$Util$Ternary})))
+				]),
+			anchor: _Utils_update(
+				$author$project$Rules$pri,
+				{col: $author$project$Util$Secondary}),
+			bounds: _Utils_Tuple2(
+				{x: 0, y: -1.2},
+				{x: 1.5, y: 2.5})
+		});
+	var crown = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 4, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						-150,
+						_Utils_update(
+							$author$project$Rules$car,
+							{col: $author$project$Util$Quart}))),
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						1,
+						A2($author$project$Rules$rto, -30, $author$project$Rules$car)),
+					A2(
+						$author$project$Rules$tr,
+						A2($author$project$Rules$pt, 2, $author$project$Rules$pri),
+						A2(
+							$author$project$Rules$rto,
+							150,
+							_Utils_update(
+								$author$project$Rules$car,
+								{col: $author$project$Util$Quart})))),
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 4, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$sc,
+						($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+							$elm$core$Basics$degrees(75)),
+						A2(
+							$author$project$Rules$rto,
+							-30,
+							A2($author$project$Rules$st, 3, $author$project$Rules$flr))))
+				]),
+			anchor: _Utils_update(
+				$author$project$Rules$pri,
+				{col: $author$project$Util$Ternary}),
+			bounds: _Utils_Tuple2(
+				{x: -1.35, y: 0},
+				{x: 4, y: 2})
+		});
+	return _Utils_update(
+		$author$project$Rules$t,
+		{
+			margin: _Utils_Tuple2(3, 3),
+			open: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$sc,
+					($elm$core$Basics$sqrt(2) * 2) * $elm$core$Basics$cos(
+						$elm$core$Basics$degrees(75)),
+					$author$project$Rules$flr)
+				]),
+			rules: _List_fromArray(
+				[petal, down1, crown, down2, split]),
+			size: 15
+		});
+}();
+var $author$project$RuleBased$Pentagonal$fourIsoTess = function () {
+	var turn2 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 4, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$tr,
+						A2($author$project$Rules$pt, 3, $author$project$Rules$pri),
+						A2(
+							$author$project$Rules$rto,
+							180,
+							A2(
+								$author$project$Rules$sc,
+								0.5,
+								A2($author$project$Rules$sz, 2, $author$project$Rules$pri))))),
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 3, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						30,
+						_Utils_update(
+							$author$project$Rules$car,
+							{col: $author$project$Util$Quart}))),
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$st,
+						4,
+						_Utils_update(
+							$author$project$Rules$car,
+							{col: $author$project$Util$Ternary}))),
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$tr,
+						A2(
+							$author$project$Rules$pt,
+							1,
+							A2($author$project$Rules$st, 4, $author$project$Rules$car)),
+						A2(
+							$author$project$Rules$st,
+							3,
+							_Utils_update(
+								$author$project$Rules$car,
+								{col: $author$project$Util$Secondary}))))
+				]),
+			anchor: A2(
+				$author$project$Rules$sc,
+				0.5,
+				A2($author$project$Rules$sz, 2, $author$project$Rules$pri)),
+			bounds: _Utils_Tuple2(
+				{x: -0.5, y: 0},
+				{x: 4, y: 3})
+		});
+	var turn1 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 2, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$tr,
+						A2($author$project$Rules$pt, 3, $author$project$Rules$pri),
+						A2($author$project$Rules$rto, 180, $author$project$Rules$pri))),
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 4, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						-30,
+						_Utils_update(
+							$author$project$Rules$car,
+							{col: $author$project$Util$Quart}))),
+					A2(
+					$author$project$Rules$rto,
+					-90,
+					A2(
+						$author$project$Rules$st,
+						2,
+						_Utils_update(
+							$author$project$Rules$car,
+							{col: $author$project$Util$Ternary}))),
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						0,
+						A2(
+							$author$project$Rules$rto,
+							-90,
+							A2($author$project$Rules$st, 2, $author$project$Rules$car))),
+					A2(
+						$author$project$Rules$rto,
+						-60,
+						A2(
+							$author$project$Rules$st,
+							3,
+							_Utils_update(
+								$author$project$Rules$car,
+								{col: $author$project$Util$Secondary}))))
+				]),
+			anchor: $author$project$Rules$pri,
+			bounds: _Utils_Tuple2(
+				{x: -2.2, y: 0},
+				{x: 4, y: 3})
+		});
+	var slide4 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						1,
+						A2(
+							$author$project$Rules$tr,
+							A2(
+								$author$project$Util$mul,
+								2,
+								A2(
+									$author$project$Rules$pt,
+									4,
+									A2(
+										$author$project$Rules$rto,
+										30,
+										A2($author$project$Rules$st, 3, $author$project$Rules$car)))),
+							A2($author$project$Rules$rto, -30, $author$project$Rules$car))),
+					A2(
+						$author$project$Rules$rto,
+						30,
+						A2($author$project$Rules$st, 2, $author$project$Rules$pri)))
+				]),
+			anchor: A2(
+				$author$project$Rules$rto,
+				30,
+				A2(
+					$author$project$Rules$st,
+					3,
+					_Utils_update(
+						$author$project$Rules$car,
+						{col: $author$project$Util$Secondary}))),
+			bounds: _Utils_Tuple2(
+				{x: 0, y: -1},
+				{x: 3.8, y: 2}),
+			rotatable: false
+		});
+	var slide3 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						4,
+						A2(
+							$author$project$Rules$tr,
+							A2(
+								$author$project$Rules$pt,
+								1,
+								A2($author$project$Rules$rto, -30, $author$project$Rules$car)),
+							A2(
+								$author$project$Rules$rto,
+								30,
+								A2($author$project$Rules$st, 3, $author$project$Rules$car)))),
+					A2(
+						$author$project$Rules$rto,
+						30,
+						A2(
+							$author$project$Rules$sc,
+							0.5,
+							A2($author$project$Rules$sz, 2, $author$project$Rules$pri))))
+				]),
+			anchor: A2(
+				$author$project$Rules$rto,
+				-30,
+				_Utils_update(
+					$author$project$Rules$car,
+					{col: $author$project$Util$Secondary})),
+			bounds: _Utils_Tuple2(
+				{x: -0.6, y: -0.5},
+				{x: 3.8, y: 2}),
+			rotatable: false
+		});
+	var slide2 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						2,
+						A2($author$project$Rules$rto, -120, $author$project$Rules$car)),
+					A2(
+						$author$project$Rules$rto,
+						-90,
+						A2($author$project$Rules$st, 1, $author$project$Rules$pri)))
+				]),
+			anchor: A2(
+				$author$project$Rules$st,
+				1,
+				_Utils_update(
+					$author$project$Rules$car,
+					{col: $author$project$Util$Secondary})),
+			bounds: _Utils_Tuple2(
+				{x: -2.5, y: 0},
+				{x: 3.8, y: 2}),
+			rotatable: false
+		});
+	var slide1 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2(
+						$author$project$Rules$pt,
+						0,
+						A2(
+							$author$project$Rules$tr,
+							{x: -1, y: 0},
+							A2($author$project$Rules$st, 1, $author$project$Rules$car))),
+					A2(
+						$author$project$Rules$rto,
+						-60,
+						A2(
+							$author$project$Rules$st,
+							4,
+							A2(
+								$author$project$Rules$sc,
+								0.5,
+								A2($author$project$Rules$sz, 2, $author$project$Rules$pri)))))
+				]),
+			anchor: A2(
+				$author$project$Rules$st,
+				2,
+				_Utils_update(
+					$author$project$Rules$car,
+					{col: $author$project$Util$Secondary})),
+			bounds: _Utils_Tuple2(
+				{x: -2.5, y: 0},
+				{x: 3.8, y: 2}),
+			rotatable: false
+		});
+	var down2 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
+					A2(
+						$author$project$Rules$rto,
+						180,
+						A2(
+							$author$project$Rules$sc,
+							0.5,
+							A2($author$project$Rules$sz, 2, $author$project$Rules$pri))))
+				]),
+			anchor: A2(
+				$author$project$Rules$sc,
+				0.5,
+				A2($author$project$Rules$sz, 2, $author$project$Rules$pri)),
+			bounds: _Utils_Tuple2(
+				{x: 0, y: -1.5},
+				{x: 1.3, y: 3})
+		});
+	var down1 = _Utils_update(
+		$author$project$Rules$r,
+		{
+			additions: _List_fromArray(
+				[
+					A2(
+					$author$project$Rules$tr,
+					A2($author$project$Rules$pt, 1, $author$project$Rules$pri),
+					A2($author$project$Rules$rto, 180, $author$project$Rules$pri))
+				]),
+			anchor: $author$project$Rules$pri,
+			bounds: _Utils_Tuple2(
+				{x: 0, y: -1.5},
+				{x: 1.3, y: 3})
+		});
+	return _Utils_update(
+		$author$project$Rules$t,
+		{
+			margin: _Utils_Tuple2(3, 3),
+			open: _List_fromArray(
+				[$author$project$Rules$pri]),
+			rules: _List_fromArray(
+				[down1, turn1, turn2, down2, slide1, slide3, slide2, slide4]),
+			size: 25
+		});
+}();
 var $author$project$RuleBased$Pentagonal$threeIsoTess = function () {
 	var petal = _Utils_update(
 		$author$project$Rules$r,
@@ -14033,8 +14528,7 @@ var $author$project$RuleBased$Pentagonal$threeIsoTess = function () {
 					{col: $author$project$Util$Ternary})),
 			bounds: _Utils_Tuple2(
 				{x: -1, y: 0},
-				{x: 3, y: 3}),
-			rotatable: true
+				{x: 3, y: 3})
 		});
 	var down = _Utils_update(
 		$author$project$Rules$r,
@@ -14049,8 +14543,7 @@ var $author$project$RuleBased$Pentagonal$threeIsoTess = function () {
 			anchor: $author$project$Rules$pri,
 			bounds: _Utils_Tuple2(
 				{x: 0, y: -1.2},
-				{x: 1.5, y: 2.5}),
-			rotatable: true
+				{x: 1.5, y: 2.5})
 		});
 	var crowd = _Utils_update(
 		$author$project$Rules$r,
@@ -14101,8 +14594,7 @@ var $author$project$RuleBased$Pentagonal$threeIsoTess = function () {
 			anchor: $author$project$Rules$pri,
 			bounds: _Utils_Tuple2(
 				{x: -1.35, y: 0},
-				{x: 4, y: 2}),
-			rotatable: true
+				{x: 4, y: 2})
 		});
 	return _Utils_update(
 		$author$project$Rules$t,
@@ -14143,8 +14635,7 @@ var $author$project$RuleBased$Pentagonal$twoIsoTess = function () {
 			anchor: $author$project$Rules$pri,
 			bounds: _Utils_Tuple2(
 				{x: 0, y: 0},
-				{x: 1, y: 4}),
-			rotatable: true
+				{x: 1, y: 4})
 		});
 	var down = _Utils_update(
 		$author$project$Rules$r,
@@ -14159,8 +14650,7 @@ var $author$project$RuleBased$Pentagonal$twoIsoTess = function () {
 			anchor: $author$project$Rules$pri,
 			bounds: _Utils_Tuple2(
 				{x: 0, y: -1},
-				{x: 1, y: 3}),
-			rotatable: true
+				{x: 1, y: 3})
 		});
 	var crown = _Utils_update(
 		$author$project$Rules$r,
@@ -14189,8 +14679,7 @@ var $author$project$RuleBased$Pentagonal$twoIsoTess = function () {
 			anchor: $author$project$Rules$pri,
 			bounds: _Utils_Tuple2(
 				{x: 0, y: 0},
-				{x: 1, y: 3}),
-			rotatable: true
+				{x: 1, y: 3})
 		});
 	return _Utils_update(
 		$author$project$Rules$t,
@@ -14205,8 +14694,10 @@ var $author$project$RuleBased$Pentagonal$twoIsoTess = function () {
 }();
 var $author$project$RuleBased$Pentagonal$pentagonalTesselations = _List_fromArray(
 	[
-		_Utils_Tuple2('2 Isohedral', $author$project$RuleBased$Pentagonal$twoIsoTess),
-		_Utils_Tuple2('3 Isohedral', $author$project$RuleBased$Pentagonal$threeIsoTess)
+		_Utils_Tuple2('2-Dual Isohedral', $author$project$RuleBased$Pentagonal$twoIsoTess),
+		_Utils_Tuple2('3-Dual Isohedral', $author$project$RuleBased$Pentagonal$threeIsoTess),
+		_Utils_Tuple2('4-Dual Isohedral', $author$project$RuleBased$Pentagonal$fourIsoTess),
+		_Utils_Tuple2('5-Dual Isohedral', $author$project$RuleBased$Pentagonal$fiveIsoTess)
 	]);
 var $author$project$RuleBased$Regular$hexagonalFlowerTess = function () {
 	var fill4 = _Utils_update(

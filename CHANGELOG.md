@@ -1,16 +1,18 @@
 # Changelog
 
-## v0.5.0 - TBD
+## v0.6.0 - TBD
 
 - Reworked `stroke`.
 - `Fractals`.
 - `Debugging`.
 - `Responsive` UI.
+- `k-Dual Pentagonals`.
+- `Aperiodic` Tesselations.
 
 ## v0.5.0 - 2026-05-12
 
 - Tesselation `Animations`!
-- Clearer `UI`.
+- Cleaner `UI`.
 - `Optimized` performance further.
 
 ## v0.4.0 - 2026-04-26
