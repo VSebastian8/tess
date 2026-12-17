@@ -1,0 +1,26 @@
+{
+  "name": "tess",
+  "version": "1.0.0",
+  "description": "This project contains various procedural svg tessellations (or tilings) implemented in Elm. Now with animations!",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VSebastian8/Tessellation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/VSebastian8/Tessellation/issues"
+  },
+  "homepage": "https://github.com/VSebastian8/Tessellation#readme",
+  "devDependencies": {
+    "elm": "^0.19.3-0",
+    "elm-watch": "^1.2.9",
+    "esbuild": "^0.28.2"
+  }
+}

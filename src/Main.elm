@@ -6,17 +6,19 @@ import Html exposing (..)
 import Html.Attributes exposing (class, id, name, style, type_, value)
 import Html.Events exposing (onClick, onInput)
 import Html.Keyed
+import Rule exposing (..)
+import RuleBased.Aperiodic exposing (aperiodicTesselations)
 import RuleBased.Fractal exposing (fractalTesselations)
 import RuleBased.Isogonal exposing (isogonalTesselations)
 import RuleBased.Laves exposing (lavesTesselations)
 import RuleBased.Pentagonal exposing (pentagonalTesselations)
 import RuleBased.Regular exposing (regularTesselations)
 import RuleBased.Semiregular exposing (semiregularTesselations)
-import Rules exposing (..)
 import String exposing (fromFloat)
 import Svg exposing (svg)
 import Svg.Attributes exposing (height, viewBox, width)
 import Task
+import Tess exposing (..)
 import Util exposing (..)
 
 
@@ -207,7 +209,7 @@ view model =
 
 categoryTessellations : List ( String, List ( String, Tess ) )
 categoryTessellations =
-    [ ( "Regular", regularTesselations ), ( "Isogonal", isogonalTesselations ), ( "Semiregular", semiregularTesselations ), ( "Laves", lavesTesselations ), ( "Fractal", fractalTesselations ), ( "Pentagonal", pentagonalTesselations ) ]
+    [ ( "Regular", regularTesselations ), ( "Isogonal", isogonalTesselations ), ( "Semiregular", semiregularTesselations ), ( "Laves", lavesTesselations ), ( "Fractal", fractalTesselations ), ( "Pentagonal", pentagonalTesselations ), ( "Aperiodic", aperiodicTesselations ) ]
 
 
 tessellations : List ( String, Tess )

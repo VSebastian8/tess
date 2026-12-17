@@ -1,7 +1,9 @@
 module Hardcoded.Laves exposing (cairoTiling, deltoidalTriHexagonalTiling, disdyakisRhombileTiling, floretPentagonalTiling, prismaticPentagonalTiling, rhombileTiling, tetrakisSquareTiling, triakisTriangularTiling)
 
+import Hardcoded.Cluster exposing (..)
 import List exposing (repeat)
 import Polygon exposing (..)
+import Shape exposing (..)
 import Shapes exposing (..)
 import Svg exposing (..)
 import Svg.Attributes exposing (..)
@@ -67,7 +69,7 @@ triakisTriLine n origin size =
             ++ triakisTriLine (n - 1) next_origin size
 
 
-triakisTriDownShape : Shape
+triakisTriDownShape : Cluster
 triakisTriDownShape =
     [ setRotation 30 obtuseIso
     , setRotation 150 obtuseIso
@@ -76,7 +78,7 @@ triakisTriDownShape =
         |> asShape
 
 
-triakisTriUpShape : Shape
+triakisTriUpShape : Cluster
 triakisTriUpShape =
     [ setRotation 90 obtuseIso
     , setRotation 210 obtuseIso
@@ -138,7 +140,7 @@ rhombileLine n origin size =
             ++ rhombileLine (n - 1) next_origin size
 
 
-rhombileShape : Shape
+rhombileShape : Cluster
 rhombileShape =
     [ setRotation 30 rhombus
     , setRotation 150 rhombus
@@ -183,7 +185,7 @@ tetrakisSquareLine n origin size =
             ++ tetrakisSquareLine (n - 1) next_origin size
 
 
-tetrakisSquareShape : Shape
+tetrakisSquareShape : Cluster
 tetrakisSquareShape =
     [ setRotation 45 isosceles
     , setRotation 135 isosceles
@@ -239,7 +241,7 @@ disdyakisRhombileLine n origin size =
             ++ disdyakisRhombileLine (n - 1) next_origin size
 
 
-disdyakisRhombileShape : Shape
+disdyakisRhombileShape : Cluster
 disdyakisRhombileShape =
     [ startAt 1 right
     , setRotation 30 left
@@ -304,7 +306,7 @@ deltoidalTriHexagonalLine n origin size =
             ++ deltoidalTriHexagonalLine (n - 1) next_origin size
 
 
-deltoidalTriHexagonalShape : Shape
+deltoidalTriHexagonalShape : Cluster
 deltoidalTriHexagonalShape =
     [ kite
     , kite |> setRotation 60
@@ -371,7 +373,7 @@ floretPentagonalLine n offset origin size =
             ++ floretPentagonalLine (n - 1) offset next_origin size
 
 
-floretPentagonalShape : Shape
+floretPentagonalShape : Cluster
 floretPentagonalShape =
     [ floret
     , floret |> setRotation 60
@@ -446,7 +448,7 @@ cairoLine n origin size =
             ++ cairoLine (n - 1) next_origin size
 
 
-cairoShape : Shape
+cairoShape : Cluster
 cairoShape =
     let
         tip =
@@ -518,7 +520,7 @@ prismaticPentagonalLine n origin size =
             ++ prismaticPentagonalLine (n - 1) next_origin size
 
 
-prismaticPentagonalShape : Shape
+prismaticPentagonalShape : Cluster
 prismaticPentagonalShape =
     [ prism
     , prism |> setRotation 30 |> startAt 2 |> setOrigin (getPoint 3 prism)

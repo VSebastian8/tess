@@ -1,65 +1,12 @@
 module Shapes exposing (..)
 
 import Polygon exposing (..)
-import Svg exposing (Svg)
+import Shape exposing (..)
 import Util exposing (..)
 
 
-type alias Shape =
-    { render : List Polygon, topLeft : Point, bottomRight : Point }
 
-
-after : Point -> Point -> Bool
-after p q =
-    q.x > p.x || q.y > p.y
-
-
-before : Point -> Point -> Bool
-before p q =
-    q.x < p.x || q.y < p.y
-
-
-asShape : List Polygon -> Shape
-asShape polygons =
-    let
-        points =
-            polygons |> List.concatMap asPoints
-
-        xmin =
-            List.minimum (points |> List.map (\p -> p.x)) |> Maybe.withDefault 0
-
-        xmax =
-            List.maximum (points |> List.map (\p -> p.x)) |> Maybe.withDefault 0
-
-        ymin =
-            List.minimum (points |> List.map (\p -> p.y)) |> Maybe.withDefault 0
-
-        ymax =
-            List.maximum (points |> List.map (\p -> p.y)) |> Maybe.withDefault 0
-    in
-    { render = polygons, topLeft = { x = xmin, y = ymin }, bottomRight = { x = xmax, y = ymax } }
-
-
-renderShape : Shape -> Float -> Point -> List Color -> List (Svg msg)
-renderShape { render, topLeft, bottomRight } size origin colors =
-    let
-        leftPoint =
-            topLeft |> mul size |> add origin
-
-        rightPoint =
-            bottomRight |> mul size |> add origin
-
-        leftBound =
-            { x = 0, y = 0 }
-
-        rightBound =
-            { x = 800, y = 800 }
-    in
-    if before leftBound rightPoint || after rightBound leftPoint then
-        []
-
-    else
-        List.map2 (\poly color -> polygonSvg poly size origin color 2) render colors
+-- Regular
 
 
 equilateral : Polygon
@@ -71,6 +18,11 @@ equilateral =
     }
 
 
+eqi : Shape
+eqi =
+    { poly = equilateral, col = Primary, centre = { x = 0.5, y = sqrt 3 / 6 }, dist = sqrt 3 / 6, scale = 1 }
+
+
 square : Polygon
 square =
     { lengths = [ 1, 1, 1, 1 ]
@@ -78,6 +30,11 @@ square =
     , rotation = 0
     , origin = { x = 0, y = 0 }
     }
+
+
+squ : Shape
+squ =
+    { poly = square, col = Primary, centre = { x = 0.5, y = 0.5 }, dist = 0.5, scale = 1 }
 
 
 pentagon : Polygon
@@ -89,6 +46,11 @@ pentagon =
     }
 
 
+pen : Shape
+pen =
+    { poly = pentagon, col = Primary, centre = { x = 0.5, y = 0.5 * tan (degrees 54) }, dist = 0.5 * tan (degrees 54), scale = 1 }
+
+
 hexagon : Polygon
 hexagon =
     { lengths = [ 1, 1, 1, 1, 1, 1 ]
@@ -96,6 +58,16 @@ hexagon =
     , rotation = 0
     , origin = { x = 0, y = 0 }
     }
+
+
+hex : Shape
+hex =
+    { poly = hexagon, col = Primary, centre = { x = 0.5, y = 0.86 }, dist = 0.86, scale = 1 } |> rt { x = 0, y = 0 } 30
+
+
+hexv : Shape
+hexv =
+    { poly = hexagon, col = Primary, centre = { x = 0.5, y = 0.86 }, dist = 0.86, scale = 1 }
 
 
 octagon : Polygon
@@ -107,6 +79,11 @@ octagon =
     }
 
 
+oct : Shape
+oct =
+    { poly = octagon, col = Primary, centre = { x = 0.5, y = 0.5 + sqrt 0.5 }, dist = 0.5 + sqrt 0.5, scale = 1 }
+
+
 dodecagon : Polygon
 dodecagon =
     { lengths = [ 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 ]
@@ -116,22 +93,13 @@ dodecagon =
     }
 
 
-obtuseIso : Polygon
-obtuseIso =
-    { lengths = [ 1, 2 * cos (degrees 30), 1 ]
-    , angles = [ 30, 30, 120 ]
-    , rotation = 0
-    , origin = { x = 0, y = 0 }
-    }
+dod : Shape
+dod =
+    { poly = dodecagon, col = Primary, centre = { x = 0.5 + sqrt 3 / 2, y = 0.5 + sqrt 3 / 2 }, dist = 1 + sqrt 3 / 2, scale = 1 }
 
 
-rhombus : Polygon
-rhombus =
-    { lengths = [ 1, 1, 1, 1 ]
-    , angles = [ 60, 120, 60, 120 ]
-    , rotation = 0
-    , origin = { x = 0, y = 0 }
-    }
+
+-- Triangles
 
 
 isosceles : Polygon
@@ -143,6 +111,25 @@ isosceles =
     }
 
 
+iso : Shape
+iso =
+    { poly = isosceles, col = Primary, centre = { x = 1 / 3, y = 1 / 3 }, dist = 1 / 6, scale = 1 }
+
+
+obtuseIso : Polygon
+obtuseIso =
+    { lengths = [ 1, 2 * cos (degrees 30), 1 ]
+    , angles = [ 30, 30, 120 ]
+    , rotation = 0
+    , origin = { x = 0, y = 0 }
+    }
+
+
+ois : Shape
+ois =
+    { poly = obtuseIso, col = Primary, centre = mul (2 / 3) { x = 0.25, y = cos (degrees 30) / 2 }, dist = mag { x = 0.25, y = cos (degrees 30) / 2 } / 3, scale = 1 }
+
+
 right : Polygon
 right =
     { lengths = [ 1, cos (degrees 30), cos (degrees 60) ]
@@ -150,6 +137,15 @@ right =
     , rotation = 0
     , origin = { x = 0, y = 0 }
     }
+
+
+rgt : Shape
+rgt =
+    let
+        c =
+            add (right |> getPoint 1) (sub (right |> getPoint 2) (right |> getPoint 1) |> mul 0.5) |> mul (2 / 3)
+    in
+    { poly = right, col = Primary, centre = c, dist = 0.12, scale = 1 }
 
 
 left : Polygon
@@ -161,6 +157,33 @@ left =
     }
 
 
+lft : Shape
+lft =
+    let
+        c =
+            add (left |> getPoint 1) (sub (left |> getPoint 2) (left |> getPoint 1) |> mul 0.5) |> mul (2 / 3)
+    in
+    { poly = left, col = Primary, centre = c, dist = 0.12, scale = 1 }
+
+
+
+-- Quads
+
+
+rhombus : Polygon
+rhombus =
+    { lengths = [ 1, 1, 1, 1 ]
+    , angles = [ 60, 120, 60, 120 ]
+    , rotation = 0
+    , origin = { x = 0, y = 0 }
+    }
+
+
+rho : Shape
+rho =
+    { poly = rhombus, col = Primary, centre = { x = cos (degrees 60) / 2, y = cos (degrees 30) / 2 }, dist = cos (degrees 30) * cos (degrees 30) / 2, scale = 1 }
+
+
 kite : Polygon
 kite =
     { lengths = [ cos (degrees 30), cos (degrees 60), cos (degrees 60), cos (degrees 30) ]
@@ -168,6 +191,33 @@ kite =
     , rotation = 0
     , origin = { x = 0, y = 0 }
     }
+
+
+kit : Shape
+kit =
+    let
+        c =
+            add (sub (kite |> getPoint 3) (kite |> getPoint 1) |> mul 0.5) (kite |> getPoint 1)
+    in
+    { poly = kite, col = Primary, centre = c, dist = 0.21, scale = 1 }
+
+
+rectangle : Polygon
+rectangle =
+    { lengths = [ 1.618, 1, 1.618, 1 ]
+    , angles = [ 90, 90, 90, 90 ]
+    , rotation = 0
+    , origin = { x = 0, y = 0 }
+    }
+
+
+rect : Shape
+rect =
+    { poly = rectangle, col = Primary, centre = { x = 1.618 / 2, y = 0.5 }, dist = 0.5, scale = 1 }
+
+
+
+-- Pentagons
 
 
 floret : Polygon
@@ -179,6 +229,11 @@ floret =
     }
 
 
+flr : Shape
+flr =
+    { poly = floret, col = Primary, centre = { x = 1 + cos (degrees 60), y = sin (degrees 60) * (1 + 2 * cos (degrees 60)) / 2 }, dist = 0.5, scale = 1 }
+
+
 cairo : Polygon
 cairo =
     { lengths = [ sqrt 2 * 2 * cos (degrees 75), 1, 1, 1, 1 ]
@@ -188,6 +243,11 @@ cairo =
     }
 
 
+car : Shape
+car =
+    { poly = cairo, col = Primary, centre = { x = sqrt 2 * cos (degrees 75), y = (cos (degrees 30) + sin (degrees 30)) / 2 }, dist = 0.5, scale = 1 }
+
+
 prism : Polygon
 prism =
     { lengths = [ 2 * cos (degrees 30) * sqrt 2 * 2 * cos (degrees 75), 1, sqrt 2 * 2 * cos (degrees 75), sqrt 2 * 2 * cos (degrees 75), 1 ]
@@ -195,6 +255,11 @@ prism =
     , rotation = 0
     , origin = { x = 0, y = 0 }
     }
+
+
+pri : Shape
+pri =
+    { poly = prism, col = Primary, centre = { x = cos (degrees 30) * sqrt 2 * 2 * cos (degrees 75), y = 0.5 }, dist = 0.5, scale = 1 }
 
 
 {-| (x, y, z) need to form a correct triangle:
@@ -226,14 +291,5 @@ convexHexa =
     { lengths = [ x, y, y, z, z, x ]
     , angles = [ a_angle, 120, b_angle, 120, c_angle, 120 ]
     , rotation = 20
-    , origin = { x = 0, y = 0 }
-    }
-
-
-rectangle : Polygon
-rectangle =
-    { lengths = [ 1.618, 1, 1.618, 1 ]
-    , angles = [ 90, 90, 90, 90 ]
-    , rotation = 0
     , origin = { x = 0, y = 0 }
     }

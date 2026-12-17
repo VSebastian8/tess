@@ -10,6 +10,8 @@ Inspiration: [The Sacred Geometry of Tilings](https://www.youtube.com/watch?v=wi
 
 Run locally with `npx elm-watch hot`
 
+Build for deployment with `npx elm-watch make --optimize`
+
 ## Regular Tilings
 
 |                                                      |                                                         |                                                       |

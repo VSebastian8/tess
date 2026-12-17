@@ -1,8 +1,10 @@
 module RuleBased.Regular exposing (..)
 
 import Polygon exposing (..)
-import Rules exposing (..)
+import Rule exposing (..)
+import Shape exposing (..)
 import Shapes exposing (..)
+import Tess exposing (Tess, t)
 import Util exposing (..)
 
 

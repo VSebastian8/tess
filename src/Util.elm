@@ -1,33 +1,6 @@
 module Util exposing (..)
 
 
-type Color
-    = Primary
-    | Secondary
-    | Ternary
-    | Quart
-    | Stroke
-
-
-getVar : Color -> String
-getVar color =
-    case color of
-        Primary ->
-            "--primary-color"
-
-        Secondary ->
-            "--secondary-color"
-
-        Ternary ->
-            "--ternary-color"
-
-        Quart ->
-            "--quart-color"
-
-        Stroke ->
-            "--stroke-color"
-
-
 type alias Point =
     { x : Float, y : Float }
 
@@ -65,6 +38,43 @@ neg { x, y } =
 mag : Point -> Float
 mag { x, y } =
     sqrt (x * x + y * y)
+
+
+after : Point -> Point -> Bool
+after p q =
+    q.x > p.x || q.y > p.y
+
+
+before : Point -> Point -> Bool
+before p q =
+    q.x < p.x || q.y < p.y
+
+
+type Color
+    = Primary
+    | Secondary
+    | Ternary
+    | Quart
+    | Stroke
+
+
+getVar : Color -> String
+getVar color =
+    case color of
+        Primary ->
+            "--primary-color"
+
+        Secondary ->
+            "--secondary-color"
+
+        Ternary ->
+            "--ternary-color"
+
+        Quart ->
+            "--quart-color"
+
+        Stroke ->
+            "--stroke-color"
 
 
 mix2Color : Int -> Color

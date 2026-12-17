@@ -1,6 +1,8 @@
 module Hardcoded.Semiregular exposing (elongatedTriangular, rhombiTriHexagonalTiling, snubSquareTiling, snubTriHexagonalTiling, triHexagonalTiling, truncatedHexagonalTiling, truncatedSquareTiling, truncatedTriHexagonalTiling)
 
+import Hardcoded.Cluster exposing (..)
 import Polygon exposing (..)
+import Shape exposing (..)
 import Shapes exposing (..)
 import Svg exposing (..)
 import Svg.Attributes exposing (..)
@@ -58,7 +60,7 @@ truncatedHexagonalLine n origin =
             ++ truncatedHexagonalLine (n - 1) next_origin
 
 
-truncatedHexagonalShape : Shape
+truncatedHexagonalShape : Cluster
 truncatedHexagonalShape =
     let
         first_trig =
@@ -125,7 +127,7 @@ triHexagonalLine n origin =
             ++ triHexagonalLine (n - 1) next_origin
 
 
-triHexagonalShape : Shape
+triHexagonalShape : Cluster
 triHexagonalShape =
     let
         first_trig =
@@ -188,7 +190,7 @@ truncatedSquareLine n origin =
             ++ truncatedSquareLine (n - 1) next_origin
 
 
-truncatedSquareShape : Shape
+truncatedSquareShape : Cluster
 truncatedSquareShape =
     let
         top_square =
@@ -254,7 +256,7 @@ rhombiTriHexaLine n origin size =
             ++ rhombiTriHexaLine (n - 1) next_origin size
 
 
-rhombiTriHexaShape : Shape
+rhombiTriHexaShape : Cluster
 rhombiTriHexaShape =
     let
         square1 =
@@ -336,7 +338,7 @@ truncTriHexaLine n origin size =
             ++ truncTriHexaLine (n - 1) next_origin size
 
 
-truncTriHexaShape : Shape
+truncTriHexaShape : Cluster
 truncTriHexaShape =
     let
         square1 =
@@ -414,7 +416,7 @@ snubSquareLine n origin size =
             ++ snubSquareLine (n - 1) next_origin size
 
 
-snubSquareShape : Shape
+snubSquareShape : Cluster
 snubSquareShape =
     let
         first =
@@ -484,7 +486,7 @@ snubTriHexagonalLine n origin size =
             ++ snubTriHexagonalLine (n - 1) next_origin size
 
 
-snubTriHexagonalShape : Shape
+snubTriHexagonalShape : Cluster
 snubTriHexagonalShape =
     let
         first =

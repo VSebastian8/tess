@@ -1,7 +1,9 @@
 module Hardcoded.Lab exposing (convexHexaTiling, floretHexaTiling, pythagoreanTiling, templateTiling)
 
+import Hardcoded.Cluster exposing (..)
 import List exposing (repeat)
 import Polygon exposing (..)
+import Shape exposing (..)
 import Shapes exposing (..)
 import Svg exposing (..)
 import Svg.Attributes exposing (..)
@@ -44,7 +46,7 @@ templateLine n origin size =
             ++ templateLine (n - 1) next_origin size
 
 
-templateShape : Shape
+templateShape : Cluster
 templateShape =
     [] |> asShape
 
@@ -100,7 +102,7 @@ floretHexaLine n origin size =
         renderShape floretHexaShape size origin ((mix3Color n |> repeat 6) ++ [ Quart ]) ++ floretHexaLine (n - 1) next_origin size
 
 
-floretHexaShape : Shape
+floretHexaShape : Cluster
 floretHexaShape =
     [ floret
     , floret |> setRotation 60
@@ -204,7 +206,7 @@ convexHexaLine n offset origin size =
         renderShape convexHexaShape size origin (n + offset |> mix3Color |> repeat 3) ++ convexHexaLine (n - 1) offset next_origin size
 
 
-convexHexaShape : Shape
+convexHexaShape : Cluster
 convexHexaShape =
     [ convexHexa
     , convexHexa |> addRotation 120

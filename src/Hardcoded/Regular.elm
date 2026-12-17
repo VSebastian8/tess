@@ -1,6 +1,8 @@
 module Hardcoded.Regular exposing (hexagonalTiling, squareTiling, triangularTiling)
 
+import Hardcoded.Cluster exposing (..)
 import Polygon exposing (setRotation)
+import Shape exposing (..)
 import Shapes exposing (..)
 import Svg exposing (..)
 import Svg.Attributes exposing (..)
@@ -30,7 +32,7 @@ squareTiling n m origin =
         |> List.concat
 
 
-squareShape : Shape
+squareShape : Cluster
 squareShape =
     asShape
         [ square ]
