@@ -87,8 +87,7 @@ triakisTriangularTess =
             , subRule2
             ]
         , open = [ eqi ]
-        , size = 60
-        , margin = ( 1, 1 )
+        , scale = 15
     }
 
 
@@ -128,7 +127,6 @@ rhombileTess =
             , subRule1
             ]
         , open = [ hex ]
-        , margin = ( 1, 1 )
     }
 
 
@@ -166,12 +164,9 @@ tetrakisSquareTess =
             }
     in
     { t
-        | rules =
-            [ sqTile
-            , subRule1
-            ]
+        | rules = [ sqTile, subRule1 ]
         , open = [ squ ]
-        , size = 40
+        , scale = 20
     }
 
 
@@ -215,13 +210,9 @@ disdyakisRhombileTess =
             }
     in
     { t
-        | rules =
-            [ hexTile
-            , subRule1
-            ]
+        | rules = [ hexTile, subRule1 ]
         , open = [ hex ]
-        , size = 40
-        , margin = ( 1, 1 )
+        , scale = 20
     }
 
 
@@ -289,8 +280,7 @@ deltodailTriHexagonalTess =
             , subRule2
             ]
         , open = [ eqi ]
-        , size = 60
-        , margin = ( 1, 1 )
+        , scale = 15
     }
 
 
@@ -350,101 +340,111 @@ cairoPentagonalTess =
     { t
         | rules = [ rhomb1, rhomb2, leftR, rightR, upR, downR ]
         , open = [ car |> rto 90 |> tr { x = -1, y = 0 } ]
-        , size = 20
-        , margin = ( 1, 1 )
+        , scale = 45
     }
 
 
 floretPentagonalTess : Tess
 floretPentagonalTess =
     let
-        petal1 =
-            { r
-                | anchor = flr
-                , additions = [ flr |> rto -60 ]
-                , bounds = ( { x = -0.75, y = 0 }, { x = 3, y = 2.5 } )
-            }
+        slant =
+            sub (hexv |> pt 2) (hexv |> pt 1)
 
-        petal2 =
+        star1 =
             { r
-                | anchor = { flr | col = Secondary }
-                , additions = [ { flr | col = Secondary } |> rto -60 ]
-                , bounds = ( { x = -0.75, y = 0 }, { x = 3, y = 2.5 } )
-            }
-
-        petal3 =
-            { r
-                | anchor = { flr | col = Ternary }
-                , additions = [ { flr | col = Ternary } |> rto -60 ]
-                , bounds = ( { x = -0.75, y = 0 }, { x = 3, y = 2.5 } )
-            }
-
-        next1 =
-            { r
-                | anchor = flr
+                | anchor = flower
                 , additions =
-                    [ { flr | col = Ternary } |> rto -120 |> tr (flr |> pt 2) |> tr (flr |> pt 1)
-                    , { flr | col = Secondary } |> rto 120 |> tr (flr |> pt 4) |> tr (flr |> rto 120 |> pt 2 |> neg)
+                    [ { flower | col = Secondary } |> tr (hexv |> pt 1) |> tr (hexv |> pt 5 |> neg) |> tr (slant |> mul 1.5)
+                    , { flower | col = Ternary } |> tr (hexv |> pt 3.5) |> tr (slant |> mul 0.5)
+                    , { flower | col = Secondary } |> tr (hexv |> pt 5 |> mul 1.5) |> tr { x = -1, y = 0 } |> tr (slant |> mul 0.5)
+                    , { flower | col = Ternary } |> tr (hexv |> pt 5) |> tr { x = -1, y = 0 } |> tr (slant |> neg |> mul 1.5)
+                    , { flower | col = Secondary } |> tr (hexv |> pt 0.5) |> tr (slant |> mul 2.5 |> neg)
+                    , { flower | col = Ternary } |> tr (hexv |> pt 4 |> neg) |> tr { x = 1.5, y = 0 }
                     ]
-                , rotatable = False
-                , bounds = ( { x = 0, y = 0 }, { x = 4.5, y = 4.5 } )
+                , bounds = ( { x = -3.3, y = -2.5 }, { x = 7, y = 6.5 } )
             }
 
-        next2 =
+        star2 =
             { r
-                | anchor = flr |> rto -120 |> tr (flr |> pt 2) |> tr (flr |> pt 1)
+                | anchor = { flower | col = Secondary }
                 , additions =
-                    [ { flr | col = Ternary } |> rto 120 |> tr (flr |> pt 4) |> tr (flr |> rto 120 |> pt 2 |> neg)
-                    , { flr | col = Secondary }
+                    [ { flower | col = Ternary } |> tr (hexv |> pt 1) |> tr (hexv |> pt 5 |> neg) |> tr (slant |> mul 1.5)
+                    , { flower | col = Primary } |> tr (hexv |> pt 3.5) |> tr (slant |> mul 0.5)
+                    , { flower | col = Ternary } |> tr (hexv |> pt 5 |> mul 1.5) |> tr { x = -1, y = 0 } |> tr (slant |> mul 0.5)
+                    , { flower | col = Primary } |> tr (hexv |> pt 5) |> tr { x = -1, y = 0 } |> tr (slant |> neg |> mul 1.5)
+                    , { flower | col = Ternary } |> tr (hexv |> pt 0.5) |> tr (slant |> mul 2.5 |> neg)
+                    , { flower | col = Primary } |> tr (hexv |> pt 4 |> neg) |> tr { x = 1.5, y = 0 }
                     ]
-                , rotatable = False
-                , bounds = ( { x = 0, y = 0 }, { x = 4.5, y = 4.5 } )
+                , bounds = ( { x = -3.3, y = -2.5 }, { x = 7, y = 6.5 } )
             }
 
-        next3 =
+        star3 =
             { r
-                | anchor = flr |> rto 120 |> tr (flr |> pt 4) |> tr (flr |> rto 120 |> pt 2 |> neg)
+                | anchor = { flower | col = Ternary }
                 , additions =
-                    [ { flr | col = Ternary }
-                    , { flr | col = Secondary } |> rto -120 |> tr (flr |> pt 2) |> tr (flr |> pt 1)
+                    [ { flower | col = Primary } |> tr (hexv |> pt 1) |> tr (hexv |> pt 5 |> neg) |> tr (slant |> mul 1.5)
+                    , { flower | col = Secondary } |> tr (hexv |> pt 3.5) |> tr (slant |> mul 0.5)
+                    , { flower | col = Primary } |> tr (hexv |> pt 5 |> mul 1.5) |> tr { x = -1, y = 0 } |> tr (slant |> mul 0.5)
+                    , { flower | col = Secondary } |> tr (hexv |> pt 5) |> tr { x = -1, y = 0 } |> tr (slant |> neg |> mul 1.5)
+                    , { flower | col = Primary } |> tr (hexv |> pt 0.5) |> tr (slant |> mul 2.5 |> neg)
+                    , { flower | col = Secondary } |> tr (hexv |> pt 4 |> neg) |> tr { x = 1.5, y = 0 }
                     ]
-                , rotatable = False
-                , bounds = ( { x = 0, y = 0 }, { x = 4.5, y = 4.5 } )
+                , bounds = ( { x = -3.3, y = -2.5 }, { x = 7, y = 6.5 } )
             }
 
-        add1 =
+        sub1 =
             { r
-                | anchor = { flr | col = Secondary }
-                , additions = [ flr |> rto 180 |> tr (flr |> pt 1) |> tr (flr |> pt 2) ]
-                , rotatable = False
-                , bounds = ( { x = 0, y = -1 }, { x = 4.5, y = 3 } )
+                | anchor = flower |> sc 2
+                , additions =
+                    [ flr |> tr (hexv |> pt 3)
+                    , flr |> rto -60 |> tr (hexv |> pt 3)
+                    , flr |> rto -120 |> tr (hexv |> pt 3)
+                    , flr |> rto 180 |> tr (hexv |> pt 3)
+                    , flr |> rto 120 |> tr (hexv |> pt 3)
+                    , flr |> rto 60 |> tr (hexv |> pt 3)
+                    ]
+                , subdivide = True
+                , fragment = 0.5
+                , bounds = ( { x = -2, y = -1.2 }, { x = 6, y = 6 } )
             }
 
-        add2 =
+        sub2 =
             { r
-                | anchor = { flr | col = Secondary } |> rto 120
-                , additions = [ flr |> rto 180 |> tr (flr |> pt 1) |> tr (flr |> pt 2) |> rto 120 ]
-                , rotatable = False
-                , bounds = ( { x = -2.2, y = -4.3 }, { x = 3, y = 4.5 } )
+                | anchor = { flower | col = Secondary } |> sc 2
+                , additions =
+                    [ { flr | col = Secondary } |> tr (hexv |> pt 3)
+                    , { flr | col = Secondary } |> rto -60 |> tr (hexv |> pt 3)
+                    , { flr | col = Secondary } |> rto -120 |> tr (hexv |> pt 3)
+                    , { flr | col = Secondary } |> rto 180 |> tr (hexv |> pt 3)
+                    , { flr | col = Secondary } |> rto 120 |> tr (hexv |> pt 3)
+                    , { flr | col = Secondary } |> rto 60 |> tr (hexv |> pt 3)
+                    ]
+                , subdivide = True
+                , fragment = 0.5
+                , bounds = ( { x = -2, y = -1.2 }, { x = 6, y = 6 } )
             }
 
-        add3 =
+        sub3 =
             { r
-                | anchor = { flr | col = Secondary } |> rto -120
-                , additions = [ flr |> rto 180 |> tr (flr |> pt 1) |> tr (flr |> pt 2) |> rto -120 ]
-                , rotatable = False
-                , bounds = ( { x = -3.5, y = 0 }, { x = 3.5, y = 3.5 } )
+                | anchor = { flower | col = Ternary } |> sc 2
+                , additions =
+                    [ { flr | col = Ternary } |> tr (hexv |> pt 3)
+                    , { flr | col = Ternary } |> rto -60 |> tr (hexv |> pt 3)
+                    , { flr | col = Ternary } |> rto -120 |> tr (hexv |> pt 3)
+                    , { flr | col = Ternary } |> rto 180 |> tr (hexv |> pt 3)
+                    , { flr | col = Ternary } |> rto 120 |> tr (hexv |> pt 3)
+                    , { flr | col = Ternary } |> rto 60 |> tr (hexv |> pt 3)
+                    ]
+                , subdivide = True
+                , fragment = 0.5
+                , bounds = ( { x = -2, y = -1.2 }, { x = 6, y = 6 } )
             }
     in
     { t
-        | rules = [ petal1, next1, petal2, next2, petal3, next3, add1, add2, add3 ]
+        | rules =
+            [ star1, star2, star3, sub1, sub2, sub3 ]
         , open =
-            [ flr
-            , { flr | col = Ternary } |> rto -120 |> tr (flr |> pt 2) |> tr (flr |> pt 1)
-            , { flr | col = Secondary } |> rto 120 |> tr (flr |> pt 4) |> tr (flr |> rto 120 |> pt 2 |> neg)
-            ]
-        , size = 15
-        , margin = ( 3, 4 )
+            [ flower ]
     }
 
 
@@ -512,8 +512,6 @@ prismaticPentagonalTess =
     { t
         | rules = [ prism1, prism2, prism3, up1, down1, up2, down2 ]
         , open = [ pri ]
-        , size = 25
-        , margin = ( 1, 1 )
     }
 
 
@@ -570,13 +568,9 @@ triakisStarTess =
             }
     in
     { t
-        | rules =
-            [ hexTile
-            , subRule1
-            ]
+        | rules = [ hexTile, subRule1 ]
         , open = [ hex ]
-        , size = 55
-        , margin = ( 1, 1 )
+        , scale = 15
     }
 
 
@@ -623,11 +617,7 @@ rhombileStarTess =
             }
     in
     { t
-        | rules =
-            [ hexTile
-            , subRule1
-            ]
+        | rules = [ hexTile, subRule1 ]
         , open = [ hex ]
-        , size = 55
-        , margin = ( 1, 1 )
+        , scale = 15
     }

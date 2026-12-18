@@ -24,44 +24,37 @@ fractalTesselations =
 floretFractalTess : Tess
 floretFractalTess =
     let
-        petal1 =
+        slant =
+            sub (hexv |> pt 2) (hexv |> pt 1)
+
+        hexa =
             { r
-                | anchor = flr
-                , additions = [ flr |> rto -60 ]
-                , bounds = ( { x = -0.75, y = 0 }, { x = 3, y = 2.5 } )
+                | anchor = flower
+                , additions =
+                    [ flower |> tr (hexv |> pt 1) |> tr (hexv |> pt 5 |> neg) |> tr (slant |> mul 1.5)
+                    , flower |> tr (hexv |> pt 3.5) |> tr (slant |> mul 0.5)
+                    , flower |> tr (hexv |> pt 5 |> mul 1.5) |> tr { x = -1, y = 0 } |> tr (slant |> mul 0.5)
+                    , flower |> tr (hexv |> pt 5) |> tr { x = -1, y = 0 } |> tr (slant |> neg |> mul 1.5)
+                    , flower |> tr (hexv |> pt 0.5) |> tr (slant |> mul 2.5 |> neg)
+                    , flower |> tr (hexv |> pt 4 |> neg) |> tr { x = 1.5, y = 0 }
+                    ]
+                , bounds = ( { x = -3.3, y = -2.5 }, { x = 7, y = 6.5 } )
             }
 
-        next1 =
+        floret =
             { r
-                | anchor = flr
+                | anchor = flower |> sc 2
                 , additions =
-                    [ flr |> rto -120 |> tr (flr |> pt 2) |> tr (flr |> pt 1)
-                    , flr |> rto 120 |> tr (flr |> pt 4) |> tr (flr |> rto 120 |> pt 2 |> neg)
+                    [ flr |> tr (hexv |> pt 3)
+                    , flr |> rto -60 |> tr (hexv |> pt 3)
+                    , flr |> rto -120 |> tr (hexv |> pt 3)
+                    , flr |> rto 180 |> tr (hexv |> pt 3)
+                    , flr |> rto 120 |> tr (hexv |> pt 3)
+                    , flr |> rto 60 |> tr (hexv |> pt 3)
                     ]
-                , rotatable = False
-                , bounds = ( { x = 0, y = 0 }, { x = 4.5, y = 4.5 } )
-            }
-
-        next2 =
-            { r
-                | anchor = flr |> rto -120 |> tr (flr |> pt 2) |> tr (flr |> pt 1)
-                , additions =
-                    [ flr |> rto 120 |> tr (flr |> pt 4) |> tr (flr |> rto 120 |> pt 2 |> neg)
-                    , flr
-                    ]
-                , rotatable = False
-                , bounds = ( { x = 0, y = 0 }, { x = 4.5, y = 4.5 } )
-            }
-
-        next3 =
-            { r
-                | anchor = flr |> rto 120 |> tr (flr |> pt 4) |> tr (flr |> rto 120 |> pt 2 |> neg)
-                , additions =
-                    [ flr
-                    , flr |> rto -120 |> tr (flr |> pt 2) |> tr (flr |> pt 1)
-                    ]
-                , rotatable = False
-                , bounds = ( { x = 0, y = 0 }, { x = 4.5, y = 4.5 } )
+                , subdivide = True
+                , fragment = 0.5
+                , bounds = ( { x = -2, y = -1.2 }, { x = 6, y = 6 } )
             }
 
         fractal =
@@ -76,131 +69,96 @@ floretFractalTess =
                     ]
                 , rotatable = True
                 , subdivide = True
+                , fragment = 0.5
                 , bounds = ( { x = -1, y = 0 }, { x = 2, y = 2.5 } )
             }
     in
     { t
-        | rules = [ petal1, next1, next2, next3, fractal ]
-        , open =
-            [ flr
-            , flr |> rto -120 |> tr (flr |> pt 2) |> tr (flr |> pt 1)
-            , flr |> rto 120 |> tr (flr |> pt 4) |> tr (flr |> rto 120 |> pt 2 |> neg)
-            ]
-        , size = 25
-        , margin = ( 3, 3 )
+        | rules = [ hexa, floret, fractal ]
+        , open = [ flower ]
+        , scale = 18
     }
 
 
 squareFractalTess : Tess
 squareFractalTess =
     let
-        grow =
-            { r
-                | additions = [ squ |> sc 2 |> tr { x = -0.5, y = -0.5 } ]
-                , subdivide = True
-                , bounds = ( { x = -0.5, y = -0.5 }, { x = 2, y = 2 } )
-            }
-
-        shrink =
-            { r
-                | anchor = squ
-                , additions = [ { squ | col = Secondary } ]
-                , subdivide = True
-                , bounds = ( { x = 0, y = 0 }, { x = 1, y = 1 } )
-            }
-
         diag =
             { r
-                | anchor = { squ | col = Secondary }
+                | anchor = squ
                 , additions =
-                    [ { squ | col = Secondary } |> sc (1 / 2)
-                    , { squ | col = Secondary } |> sc (1 / 2) |> tr { x = 0.5, y = 0.5 }
-                    , { squ | col = Ternary } |> sc (1 / 2) |> tr { x = 0.5, y = 0 }
-                    , { squ | col = Ternary } |> sc (1 / 2) |> tr { x = 0, y = 0.5 }
+                    [ { squ | col = Primary } |> sc (1 / 2)
+                    , { squ | col = Primary } |> sc (1 / 2) |> tr { x = 0.5, y = 0.5 }
+                    , { squ | col = Secondary } |> sc (1 / 2) |> tr { x = 0.5, y = 0 }
+                    , { squ | col = Secondary } |> sc (1 / 2) |> tr { x = 0, y = 0.5 }
                     ]
-                , fragment = 1
+                , fragment = 1 / 256
                 , subdivide = True
                 , bounds = ( { x = 0, y = 0 }, { x = 1, y = 1 } )
             }
     in
-    { t | rules = [ grow, shrink, diag ], open = [ squ |> sc 1.2 |> tr { x = -0.1, y = -0.1 } ], size = 10 }
+    { t
+        | rules = [ diag ]
+        , open = [ squ ]
+        , start = { x = 0.5, y = 0.5 }
+        , scale = 0.23
+    }
 
 
 sierpinskiTriangleTess : Tess
 sierpinskiTriangleTess =
     let
-        grow =
+        rec1 =
             { r
-                | anchor = eqi |> rto 60
-                , additions = [ eqi |> sc 2 |> rto 60 |> tr { x = -0.5, y = sqrt 3 / 4 } ]
-                , subdivide = True
-                , bounds = ( { x = -0.5, y = -1.4 }, { x = 2, y = 2 } )
-            }
-
-        shrink =
-            { r
-                | anchor = eqi
-                , additions = [ { eqi | col = Secondary } ]
-                , subdivide = True
-                , bounds = ( { x = 0, y = 0 }, { x = 1, y = 1 } )
-            }
-
-        recursion =
-            { r
-                | anchor = { eqi | col = Secondary } |> rto 60 |> sc 2
+                | anchor = eqi |> rto 60 |> sc 2
                 , additions =
-                    [ { eqi | col = Secondary } |> rto 60 |> tr (eqi |> rto 60 |> pt 1)
-                    , { eqi | col = Secondary } |> rto 60
-                    , { eqi | col = Secondary } |> rto 60 |> tr { x = 1, y = 0 }
-                    , { eqi | col = Ternary } |> tr (eqi |> rto 60 |> pt 1)
+                    [ { eqi | col = Primary } |> rto 60 |> tr (eqi |> rto 60 |> pt 1)
+                    , { eqi | col = Primary } |> rto 60
+                    , { eqi | col = Primary } |> rto 60 |> tr { x = 1, y = 0 }
+                    , { eqi | col = Secondary } |> tr (eqi |> rto 60 |> pt 1)
                     ]
                 , subdivide = True
-                , fragment = 2
+                , fragment = 1 / 128
                 , bounds = ( { x = 0, y = -1.7 }, { x = 2, y = 2 } )
             }
+
+        rec2 =
+            { r
+                | anchor = { eqi | col = Secondary } |> sc 2
+                , additions =
+                    [ { eqi | col = Primary } |> rto 60 |> tr (eqi |> sc 2 |> pt 2.5)
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> tr { x = 1, y = 0 }
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> tr (eqi |> sc 2 |> pt 2.5)
+                    ]
+                , subdivide = True
+                , fragment = 1 / 128
+                , bounds = ( { x = 0, y = 0 }, { x = 2, y = 2 } )
+            }
     in
-    { t | rules = [ grow, shrink, recursion ], open = [ eqi |> sc 1.2 |> rto 60 ], size = 10 }
+    { t | rules = [ rec1, rec2 ], open = [ eqi |> rto 60 ], scale = 0.15 }
 
 
 hexagonalRecursionTess : Tess
 hexagonalRecursionTess =
     let
-        grow =
-            { r
-                | anchor = hex
-                , additions = [ hex |> sc 2 |> tr (hex.centre |> neg) ]
-                , subdivide = True
-                , bounds = ( { x = -0.86, y = -0.5 }, { x = 3.4, y = 2 } )
-            }
-
-        small_hex =
-            { hex | col = Secondary } |> sc 0.8
-
-        shrink =
-            { r
-                | anchor = hex
-                , additions = [ small_hex |> tr hex.centre |> tr (small_hex.centre |> neg) ]
-                , subdivide = True
-                , bounds = ( { x = 0, y = 0 }, { x = 1.7, y = 1 } )
-            }
-
         recursion =
             { r
-                | anchor = { hex | col = Secondary } |> sc 2
+                | anchor = { hex | col = Primary } |> sc 2
                 , additions =
-                    [ { rho | col = Ternary } |> rto -30 |> tr (hex |> pt 1 |> mul 2)
-                    , { rho | col = Ternary } |> rto -150 |> tr (hex |> pt 3 |> mul 2)
-                    , { rho | col = Ternary } |> rto 90 |> tr (hex |> pt 5 |> mul 2)
-                    , { hex | col = Secondary }
-                    , { hex | col = Secondary } |> tr (hex |> pt 2)
-                    , { hex | col = Secondary } |> tr (hex |> pt 4)
+                    [ { rho | col = Secondary } |> rto -30 |> tr (hex |> pt 1 |> mul 2)
+                    , { rho | col = Secondary } |> rto -150 |> tr (hex |> pt 3 |> mul 2)
+                    , { rho | col = Secondary } |> rto 90 |> tr (hex |> pt 5 |> mul 2)
+                    , { hex | col = Primary } |> rt hex.centre 180
+                    , { hex | col = Primary } |> rt hex.centre 180 |> tr (hex |> pt 2)
+                    , { hex | col = Primary } |> rt hex.centre 180 |> tr (hex |> pt 4)
                     ]
                 , subdivide = True
-                , fragment = 0.8
+                , fragment = 1 / 64
                 , bounds = ( { x = 0, y = 0 }, { x = 3.4, y = 2 } )
             }
     in
-    { t | rules = [ grow, shrink, recursion ], open = [ hex ], size = 15 }
+    { t | rules = [ recursion ], open = [ hex ], scale = 0.6 }
 
 
 turtleShellTess : Tess
@@ -235,7 +193,7 @@ turtleShellTess =
                 , bounds = ( { x = 0, y = 0 }, { x = 3.4, y = 2 } )
             }
     in
-    { t | rules = [ hexTile, turtle ], open = [ { hex | col = Ternary } ], size = 40, margin = ( 1, 1 ) }
+    { t | rules = [ hexTile, turtle ], open = [ { hex | col = Ternary } ], scale = 18 }
 
 
 kuvinaStarTess : Tess
@@ -301,15 +259,24 @@ kuvinaStarTess =
         tS2 =
             cos (degrees 30) * 2.7 - 1 - tS - sca / 2
 
+        height =
+            (bigO |> pt 1).y
+
+        rosc =
+            sqrt 2 * 2 * cos (degrees 75)
+
+        prisc =
+            height / ((pt 3 pri).y + rosc)
+
         penta1 =
-            { lengths = [ tS, tS + 0.02, tS + 0.04, tS2, 1 - tS2 ]
+            { lengths = [ rosc * prisc, prisc, cos (degrees 30) * 2.7 - 1 - rosc * prisc - (pri |> pt 1).x / 2 * prisc, rosc * prisc, 1 - rosc * prisc ]
             , angles = [ 120, 90, 120, 120, 90 ]
             , rotation = 0
             , origin = { x = 0, y = 0 }
             }
 
         penta2 =
-            { lengths = [ 1 - tS2, tS2 + 0.02, tS, tS + 0.04, tS2 ]
+            { lengths = [ 1 - rosc * prisc, rosc * prisc, cos (degrees 30) * 2.7 - 1 - rosc * prisc - (pri |> pt 1).x / 2 * prisc, prisc, rosc * prisc ]
             , angles = [ 120, 120, 90, 120, 90 ]
             , rotation = 0
             , origin = { x = 0, y = 0 }
@@ -321,21 +288,30 @@ kuvinaStarTess =
         pen2 =
             { poly = penta2, col = Primary, centre = { x = tS / 2, y = tS / 2 }, dist = tS2 / 2, scale = 1 }
 
+        back =
+            { r
+                | anchor = bigO
+                , additions = [ { bigO | col = Quart } ]
+                , subdivide = True
+                , bounds = ( { x = -2.5, y = -0.5 }, { x = 5, y = 2 } )
+                , fragment = 0.5
+            }
+
         kuvi =
             { r
                 | anchor = bigO
                 , additions =
-                    [ rho |> rto -90 |> sc rL |> sc sca |> tr (rho |> rto -90 |> sc rL |> sc sca |> pt 3 |> neg)
-                    , rho |> rto -150 |> sc rL |> sc sca |> tr { x = 0, y = sca * rL }
-                    , { pri | col = Primary } |> rto 180 |> sc (sca * 1 / (pt 1 pri).x) |> tr (bigO |> pt 1.5) |> tr { x = sca / 2, y = 0 }
-                    , { eqi | col = Secondary } |> rto -90 |> sc tS |> tr (rho |> rto -150 |> sc rL |> sc sca |> pt 1)
-                    , { eqi | col = Secondary } |> rto -30 |> sc tS |> tr (rho |> rto -30 |> sc rL |> sc sca |> pt 1)
-                    , { pen1 | col = Quart } |> rto -30 |> tr (bigO |> pt 2) |> tr (ois |> rto 180 |> pt 2) |> tr { x = 1, y = 0 }
+                    [ { pen1 | col = Quart } |> rto -30 |> tr (bigO |> pt 2) |> tr (ois |> rto 180 |> pt 2) |> tr { x = 1, y = 0 }
                     , { pen2 | col = Quart } |> rto -60 |> tr (bigO |> pt 1) |> tr (ois |> rto 120 |> pt 1) |> tr { x = -1, y = 0 }
-                    , { eqi | col = Secondary } |> rto 60 |> sc tS2 |> tr (bigO |> pt 2) |> tr { x = 1, y = 0 }
-                    , { eqi | col = Secondary } |> rto 180 |> sc tS2 |> tr (bigO |> pt 1) |> tr { x = -1, y = 0 }
-                    , ois |> rto 120 |> tr (bigO |> pt 1) |> tr { x = -1, y = 0 }
-                    , ois |> rto 180 |> tr (bigO |> pt 2) |> tr { x = 1, y = 0 }
+                    , rho |> rto -90 |> sc (rosc * prisc) |> tr (rho |> rto -90 |> sc (rosc * prisc) |> pt 3 |> neg)
+                    , rho |> rto -150 |> sc (rosc * prisc) |> tr { x = 0, y = rosc * prisc }
+                    , { pri | col = Ternary } |> sc prisc |> rto 180 |> tr (bigO |> pt 1.5) |> tr { x = (pri |> sc prisc |> pt 1).x / 2, y = 0 }
+                    , { eqi | col = Secondary } |> rto -90 |> sc (rosc * prisc) |> tr (rho |> rto -150 |> sc (rosc * prisc) |> pt 1)
+                    , { eqi | col = Secondary } |> rto -30 |> sc (rosc * prisc) |> tr (rho |> rto -30 |> sc (rosc * prisc) |> pt 1)
+                    , { eqi | col = Secondary } |> rto 60 |> sc (rosc * prisc) |> tr (bigO |> pt 2) |> tr { x = 1, y = 0 }
+                    , { eqi | col = Secondary } |> rto 180 |> sc (rosc * prisc) |> tr (bigO |> pt 1) |> tr { x = -1, y = 0 }
+                    , { ois | col = Primary } |> rto 120 |> tr (bigO |> pt 1) |> tr { x = -1, y = 0 }
+                    , { ois | col = Primary } |> rto 180 |> tr (bigO |> pt 2) |> tr { x = 1, y = 0 }
                     ]
                 , subdivide = True
                 , bounds = ( { x = -2.5, y = -0.5 }, { x = 5, y = 2 } )
@@ -348,10 +324,10 @@ kuvinaStarTess =
             , triTile2
             , subRule
             , kuvi
+            , back
             ]
         , open = [ eqi ]
-        , size = 170
-        , margin = ( 1, 1 )
+        , scale = 4
     }
 
 
@@ -369,6 +345,10 @@ regularPentagonalTess =
                 , bounds = ( { x = -2, y = 0 }, { x = 5, y = 2 } )
             }
 
+        shard : Shape
+        shard =
+            { poly = { lengths = [ 1, 1, 1, 1 ], angles = [ 36, 144, 36, 144 ], rotation = 0, origin = { x = 0, y = 0 } }, centre = { x = 0, y = 0 }, col = Quart, dist = 0, scale = 1 }
+
         down =
             let
                 small =
@@ -377,7 +357,8 @@ regularPentagonalTess =
             { r
                 | anchor = pen
                 , additions =
-                    [ { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 1)
+                    [ shard |> rto 72 |> tr { x = 1, y = 0 }
+                    , { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 1)
                     , small |> tr { x = 1, y = 0 } |> tr (small |> pt 4 |> neg)
                     ]
                 , rotatable = False
@@ -430,10 +411,8 @@ regularPentagonalTess =
     in
     { t
         | rules = [ rows, down, up, down2, up2, fractal ]
-        , open =
-            [ pen ]
-        , size = 100
-        , margin = ( 3, 3 )
+        , open = [ pen ]
+        , scale = 10
     }
 
 
@@ -442,32 +421,17 @@ goldenSpiralTess =
     let
         grow =
             { r
-                | anchor = rect
+                | anchor = { squ | col = Secondary }
                 , additions =
-                    [ rect |> sc 2 |> tr { x = -1.618 / 2, y = -0.5 }
-                    , { rect | col = Ternary }
+                    [ squ
+                    , { squ | col = Secondary } |> rto 90 |> sc 1.618 |> tr { x = 0, y = 2.618 }
                     ]
                 , subdivide = True
                 , bounds = ( { x = -1.618 / 2, y = -0.5 }, { x = 1.618 * 2, y = 2 } )
             }
-
-        spiral =
-            { r
-                | anchor = { rect | col = Ternary }
-                , additions =
-                    [ { squ | col = Ternary }
-                    , { rect | col = Ternary } |> rto 90 |> sc (1 / 1.618) |> tr { x = 1, y = 1 }
-                    ]
-                , rotatable = True
-                , fragment = 0.5
-                , subdivide = True
-                , bounds = ( { x = 0, y = 0 }, { x = 1.618, y = 1 } )
-            }
     in
     { t
-        | rules = [ grow, spiral ]
-        , open =
-            [ rect ]
-        , size = 10
-        , margin = ( 3, 3 )
+        | rules = [ grow ]
+        , open = [ rect |> rto -90 |> tr { x = 2.618, y = 0 }, { squ | col = Secondary } |> sc 1.618 ]
+        , scale = 60
     }

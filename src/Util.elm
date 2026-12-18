@@ -50,6 +50,11 @@ before p q =
     q.x < p.x || q.y < p.y
 
 
+centroid : Point -> Point -> Point -> Point
+centroid p1 p2 p3 =
+    { x = (p1.x + p2.x + p3.x) / 3, y = (p1.y + p2.y + p3.y) / 3 }
+
+
 type Color
     = Primary
     | Secondary

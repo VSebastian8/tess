@@ -8,6 +8,7 @@
 - `Responsive` UI.
 - `k-Dual Pentagonals`.
 - `Aperiodic` Tesselations.
+- Improved `Rendering`.
 
 ## v0.5.0 - 2026-05-12
 

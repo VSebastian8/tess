@@ -73,7 +73,6 @@ squareRowsTess =
             ]
         , open = [ squ ]
         , start = { x = 0, y = 0 }
-        , margin = ( 0, 1 )
     }
 
 
@@ -118,7 +117,7 @@ triangularRowsTess =
         | rules = [ downRule, rightRule, downRule2 ]
         , open = [ { eqi | col = Secondary } |> rto -60 |> sc 4 |> sz (1 / 4) ]
         , start = { x = 0, y = 0 }
-        , margin = ( 0, 1 )
+        , scale = 25
     }
 
 
@@ -171,8 +170,7 @@ pythagoreanTess =
             , squareRule3
             ]
         , open = [ squ |> sc 3 ]
-        , size = 10
-        , margin = ( 1, 1 )
+        , scale = 70
     }
 
 
@@ -226,8 +224,7 @@ trithagoreanTess =
             , triRule3
             ]
         , open = [ eqi |> sc 3 ]
-        , size = 15
-        , margin = ( 2, 1 )
+        , scale = 60
     }
 
 
@@ -251,36 +248,39 @@ hexaStarTess =
                 , bounds = ( { x = -1.2, y = -0.5 }, { x = 5, y = 5 } )
             }
 
-        eq1 =
-            { eqi | col = Ternary } |> rto 180
-
         triRule1 =
             { r
-                | anchor = eq1
+                | anchor = { eqi | col = Ternary }
                 , additions =
-                    [ { hexv | col = Secondary } |> sc 2 |> tr (eq1 |> pt 1) ]
-                , bounds = ( { x = -2.2, y = -0.5 }, { x = 5, y = 5 } )
+                    [ hexv |> sc 2 |> tr { x = -2, y = 0 }
+                    , { hexv | col = Secondary } |> sc 2 |> tr (eqi |> pt 1) |> tr (eqi |> rto 60 |> pt 1)
+                    , { hexv | col = Secondary } |> sc 2 |> tr (eqi |> pt 2 |> neg |> mul 4) |> tr { x = 1, y = 0 }
+                    , { eqi | col = Quart } |> rto 60 |> tr { x = 1, y = 0 } |> tr (eqi |> rto 60 |> pt 1)
+                    ]
+                , bounds = ( { x = -3, y = -3 }, { x = 8, y = 8 } )
             }
 
-        hexRule2 =
+        triRule2 =
             { r
-                | anchor = { hexv | col = Secondary } |> sc 2
+                | anchor = { eqi | col = Quart }
                 , additions =
-                    [ hexv |> sc 2 |> tr { x = -1, y = 0 } |> tr (pt 4 hx)
-                    , { eqi | col = Quart } |> rto -60 |> tr (hx |> pt 2)
+                    [ { hexv | col = Secondary } |> sc 2 |> tr (eqi |> pt 1) |> tr (eqi |> rto 60 |> pt 1)
+                    , { hexv | col = Secondary } |> sc 2 |> tr { x = -2, y = 0 }
+                    , { hexv | col = Secondary } |> sc 2 |> tr (eqi |> pt 2 |> neg |> mul 4) |> tr { x = 1, y = 0 }
+                    , { eqi | col = Ternary } |> rto 180 |> tr { x = 2, y = 0 } |> tr (eqi |> rto 60 |> pt 1)
+                    , { eqi | col = Ternary } |> rto 60 |> tr (eqi |> pt 2 |> mul 3) |> tr { x = -1, y = 0 }
                     ]
-                , bounds = ( { x = -1.5, y = 0 }, { x = 5, y = 7 } )
+                , bounds = ( { x = -3, y = -3 }, { x = 8, y = 8 } )
             }
     in
     { t
         | rules =
             [ hexRule1
             , triRule1
-            , hexRule2
+            , triRule2
             ]
         , open = [ hexv |> rto 0 |> sc 2 ]
-        , size = 15
-        , margin = ( 2, 2 )
+        , scale = 60
     }
 
 
@@ -305,25 +305,16 @@ hexaGyraTess =
             { r
                 | anchor = { eqi | col = Secondary } |> sc 2 |> rto 60
                 , additions =
-                    [ hexv |> tr (eqi |> rto 60 |> sz 2 |> pt 1) |> tr { x = 1, y = 0 } ]
+                    [ hexv |> tr (eqi |> rto 60 |> sz 2 |> pt 1) |> tr { x = 1, y = 0 }
+                    , hexv
+                    , hexv |> tr (eqi |> rto 60 |> sz 2 |> pt 1) |> tr (eqi |> pt 2 |> neg) |> tr { x = -1, y = 0 }
+                    ]
+                , rotatable = True
                 , bounds = ( { x = -1, y = -3 }, { x = 5, y = 5 } )
-            }
-
-        triRule2 =
-            { r
-                | anchor = { eqi | col = Ternary } |> sc 2
-                , additions =
-                    [ hexv |> tr (eqi |> sz 2 |> pt 1) |> tr (hexv |> pt 5) ]
-                , bounds = ( { x = -1, y = 0 }, { x = 5, y = 5 } )
             }
     in
     { t
-        | rules =
-            [ hexRule
-            , triRule1
-            , triRule2
-            ]
-        , open = [ hexv |> rto 0 ]
-        , size = 20
-        , margin = ( 2, 1 )
+        | rules = [ hexRule, triRule1 ]
+        , open = [ hexv ]
+        , scale = 45
     }

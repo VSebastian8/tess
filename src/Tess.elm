@@ -11,15 +11,19 @@ type alias Tess =
     { rules : List Rule
     , open : List Shape
     , closed : List Shape
-    , size : Float
     , start : Point
-    , margin : ( Float, Float )
+    , scale : Float
     }
 
 
 t : Tess
 t =
-    { rules = [], open = [], closed = [], size = 30, start = { x = 0.5, y = 0.5 }, margin = ( 0, 0 ) }
+    { rules = []
+    , open = []
+    , closed = []
+    , start = { x = 0.5, y = 0.5 }
+    , scale = 30
+    }
 
 
 
@@ -29,17 +33,17 @@ t =
 --         ++ (Debug.log "open: " open |> List.map rescale |> List.map (\p -> polygonSvg p.poly size { x = 0, y = 0 } p.col 2))
 
 
-renderTess : Tess -> Bool -> List (Svg msg)
-renderTess tess animated =
+renderTess : Tess -> Float -> Bool -> List (Svg msg)
+renderTess tess size animated =
     if animated then
-        renderAnimatedTess tess
+        renderAnimatedTess tess size
 
     else
-        renderStaticTess tess
+        renderStaticTess tess size
 
 
-renderStaticTess : Tess -> List (Svg msg)
-renderStaticTess { closed, size } =
+renderStaticTess : Tess -> Float -> List (Svg msg)
+renderStaticTess { closed } size =
     closed |> List.map rescale |> List.map (\p -> polygonSvg p.poly size { x = 0, y = 0 } p.col 2)
 
 
@@ -54,8 +58,8 @@ renderStaticTess { closed, size } =
 --    )
 
 
-renderAnimatedTess : Tess -> List (Svg msg)
-renderAnimatedTess { closed, size } =
+renderAnimatedTess : Tess -> Float -> List (Svg msg)
+renderAnimatedTess { closed } size =
     closed
         |> List.map rescale
         |> List.indexedMap
@@ -113,8 +117,49 @@ modify tess p rest =
 
 
 hugePoly : Shape -> ( Point, Point ) -> Bool
-hugePoly p ( b1, b2 ) =
-    b2.y < p.scale
+hugePoly shape ( b1, b2 ) =
+    max b2.x b2.y < shape.scale / 10
+
+
+onScreen : Shape -> ( Point, Point ) -> Bool
+onScreen shape ( b1, b2 ) =
+    let
+        polygon =
+            asPoints (rescale shape).poly
+
+        screen =
+            [ b1, b2, { x = b2.x, y = b1.y }, { x = b1.x, y = b2.y } ]
+
+        normal p1 p2 =
+            ( p1.y - p2.y, p1.x - p2.x )
+
+        axes =
+            ( 1, 0 )
+                :: ( 0, 1 )
+                :: List.map2 normal polygon (List.drop 1 polygon ++ List.take 1 polygon)
+
+        separates ( ax, ay ) =
+            let
+                project =
+                    List.map (\p -> p.x * ax + p.y * ay)
+
+                a =
+                    project polygon
+
+                b =
+                    project screen
+            in
+            Maybe.map2 (<) (List.maximum a) (List.minimum b)
+                == Just True
+                || Maybe.map2 (<) (List.maximum b) (List.minimum a)
+                == Just True
+    in
+    not (List.isEmpty polygon) && not (List.any separates axes)
+
+
+
+-- onScreen p bounds = List.any (\point -> inside point bounds) (asPoints p.poly)
+-- inside p.centre ( { x = p1.x - p.dist, y = p1.y - p.dist }, { x = p2.x + p.dist, y = p2.y + p.dist } )
 
 
 step : Tess -> ( Point, Point ) -> Tess
@@ -125,7 +170,7 @@ step tess bounds =
 
         -- Pick the first open polygon, check its validity and apply all rules to it
         p :: rest ->
-            if not (inside p.centre bounds) || List.any (collides p) tess.closed || hugePoly p bounds then
+            if not (onScreen p bounds) || List.any (collides p) tess.closed || hugePoly p bounds then
                 { tess | open = rest }
 
             else
@@ -160,20 +205,17 @@ keep0 val x y =
         y
 
 
-placeStart : Tess -> Float -> Float -> Tess
-placeStart tess w h =
+placeStart : Tess -> Point -> Tess
+placeStart tess b =
     let
         centre =
-            case tess.rules |> List.head of
-                Nothing ->
-                    { x = 0, y = 0 }
-
-                Just rule ->
-                    rule.anchor.centre
+            tess.open
+                |> List.foldl (\shp point -> add (rescale shp).centre point) { x = 0, y = 0 }
+                |> mul (1 / toFloat (max 1 (List.length tess.open)))
 
         distance =
-            { x = keep0 tess.start.x 0 (tess.start.x * w / tess.size - centre.x)
-            , y = keep0 tess.start.y 0 (tess.start.y * h / tess.size - centre.y)
+            { x = keep0 tess.start.x 0 (tess.start.x * b.x - centre.x)
+            , y = keep0 tess.start.y 0 (tess.start.y * b.y - centre.y)
             }
     in
     { tess

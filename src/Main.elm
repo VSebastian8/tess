@@ -145,7 +145,7 @@ update msg model =
             ( { model | customQuart = color }, run (SetLocal "tess-quart" color) )
 
         DownloadSvg ->
-            ( { model | downloadData = currentSvg model False 1920 1080 }, run TriggerDownloadPort )
+            ( { model | downloadData = currentSvg model False 1920 1080 1.5 }, run TriggerDownloadPort )
 
         TriggerDownloadPort ->
             ( model, downloadSvg (model.selectedTess ++ " " ++ model.selectedTheme) )
@@ -424,6 +424,13 @@ settingsMenu model =
 
 showTess : Tess -> Bool -> Float -> Float -> Html msg
 showTess tess animated w h =
+    let
+        m =
+            min w h
+
+        bound =
+            { x = w / m * tess.scale, y = h / m * tess.scale }
+    in
     svg
         [ viewBox ("0 0 " ++ fromFloat w ++ " " ++ fromFloat h)
         , width (fromFloat w)
@@ -432,22 +439,23 @@ showTess tess animated w h =
         ]
         (renderTess
             (fix
-                (placeStart tess w h)
+                (placeStart tess bound)
                 -- ( { x = -3, y = -3 }, { x = w / tess.size + 4, y = h / tess.size + 4 } )
-                ( { x = -1 * Tuple.first tess.margin, y = -1 * Tuple.first tess.margin }, { x = w / tess.size + Tuple.second tess.margin, y = h / tess.size + Tuple.second tess.margin } )
+                ( { x = 0, y = 0 }, add bound { x = 0, y = 0 } )
             )
+            (m / tess.scale)
             animated
         )
 
 
-currentSvg : Model -> Bool -> Float -> Float -> Html Never
-currentSvg model animated w h =
+currentSvg : Model -> Bool -> Float -> Float -> Float -> Html Never
+currentSvg model animated w h sz =
     case Dict.get model.selectedTess tessDict of
         Nothing ->
             div [] []
 
         Just tess ->
-            showTess tess animated w h
+            showTess { tess | scale = tess.scale * sz } animated w h
 
 
 tessDisplay : Model -> Html msg
@@ -458,7 +466,7 @@ tessDisplay model =
         , Html.Keyed.node "div"
             [ id "tess" ]
             [ ( String.fromInt model.animationKey
-              , map never (currentSvg model model.animated 800 800)
+              , map never (currentSvg model model.animated 800 800 1)
               )
             ]
         ]

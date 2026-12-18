@@ -62,12 +62,12 @@ hexagon =
 
 hex : Shape
 hex =
-    { poly = hexagon, col = Primary, centre = { x = 0.5, y = 0.86 }, dist = 0.86, scale = 1 } |> rt { x = 0, y = 0 } 30
+    hexv |> rto 30
 
 
 hexv : Shape
 hexv =
-    { poly = hexagon, col = Primary, centre = { x = 0.5, y = 0.86 }, dist = 0.86, scale = 1 }
+    { poly = hexagon, col = Primary, centre = { x = 0.5, y = (hexagon |> getPoint 2).y }, dist = 0.86, scale = 1 }
 
 
 octagon : Polygon
@@ -166,6 +166,34 @@ lft =
     { poly = left, col = Primary, centre = c, dist = 0.12, scale = 1 }
 
 
+halfKite : Polygon
+halfKite =
+    { lengths = [ 1, 0.618, 1 ]
+    , angles = [ 72, 72, 36 ]
+    , rotation = 0
+    , origin = { x = 0, y = 0 }
+    }
+
+
+hkit : Shape
+hkit =
+    { poly = halfKite, col = Primary, centre = centroid { x = 0, y = 0 } (getPoint 1 halfKite) (getPoint 2 halfKite), dist = 0.12, scale = 1 }
+
+
+halfDart : Polygon
+halfDart =
+    { lengths = [ 1, 0.618, 0.618 ]
+    , angles = [ 36, 108, 36 ]
+    , rotation = 0
+    , origin = { x = 0, y = 0 }
+    }
+
+
+hdrt : Shape
+hdrt =
+    { poly = halfDart, col = Primary, centre = centroid { x = 0, y = 0 } (getPoint 1 halfDart) (getPoint 2 halfDart), dist = 0.12, scale = 1 }
+
+
 
 -- Quads
 
@@ -260,6 +288,11 @@ prism =
 pri : Shape
 pri =
     { poly = prism, col = Primary, centre = { x = cos (degrees 30) * sqrt 2 * 2 * cos (degrees 75), y = 0.5 }, dist = 0.5, scale = 1 }
+
+
+flower : Shape
+flower =
+    { poly = { lengths = List.repeat 18 1, angles = List.concat (List.repeat 6 [ 120, 120, -120 ]), rotation = 60, origin = { x = 0, y = 0 } }, col = Primary, dist = hexv.dist, centre = hexv.centre, scale = 0.5 }
 
 
 {-| (x, y, z) need to form a correct triangle:
