@@ -132,44 +132,70 @@ triHexagonalTess =
             { r
                 | anchor = hexv
                 , additions =
-                    [ { eqi | col = Secondary } |> tr (hexv |> pt 1)
-                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rto -60 |> tr (hexv |> pt 2)
-                    , { eqi | col = Secondary } |> rto -120 |> tr (hexv |> pt 3)
-                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rto 180 |> tr (hexv |> pt 4)
-                    , { eqi | col = Secondary } |> rto 120 |> tr (hexv |> pt 5)
-                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rto 60
+                    [ { eqi | col = Secondary } |> rto 60
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> tr (hexv |> pt 1)
+                    , { eqi | col = Secondary } |> rto -60 |> tr (hexv |> pt 2)
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rto -120 |> tr (hexv |> pt 3)
+                    , { eqi | col = Secondary } |> rto 180 |> tr (hexv |> pt 4)
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rto 120 |> tr (hexv |> pt 5)
                     ]
                 , bounds = ( { x = -2, y = -1 }, { x = 5, y = 4 } )
-            }
-
-        ruleTri1 =
-            { r
-                | anchor = { eqi | col = Secondary } |> rto 60 |> sz 2 |> sc 0.5
-                , additions =
-                    [ { hexv | col = Ternary } |> tr (eqi |> rto 60 |> pt 1 |> mul 2) ]
-                , bounds = ( { x = -1, y = -1 }, { x = 4, y = 0 } )
-            }
-
-        ruleTri2 =
-            { r
-                | anchor = { eqi | col = Secondary } |> rto 60
-                , additions =
-                    [ { hexv | col = Quart } |> tr (eqi |> rto 60 |> pt 1 |> mul 2) ]
-                , bounds = ( { x = -1, y = -1 }, { x = 4, y = 0 } )
             }
 
         ruleHex2 =
             { r
                 | anchor = { hexv | col = Ternary }
                 , additions =
-                    [ hexv |> tr (hexv |> pt 3 |> neg)
-                    , hexv |> tr (sub (hexv |> pt 2) (hexv |> pt 5))
+                    [ { eqi | col = Secondary } |> rt eqi.centre -120 |> rto 60
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rt eqi.centre 120 |> tr (hexv |> pt 1)
+                    , { eqi | col = Secondary } |> rt eqi.centre -120 |> rto -60 |> tr (hexv |> pt 2)
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rt eqi.centre 120 |> rto -120 |> tr (hexv |> pt 3)
+                    , { eqi | col = Secondary } |> rt eqi.centre -120 |> rto 180 |> tr (hexv |> pt 4)
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rt eqi.centre 120 |> rto 120 |> tr (hexv |> pt 5)
                     ]
-                , bounds = ( { x = -1.5, y = -2 }, { x = 5, y = 5 } )
+                , bounds = ( { x = -2, y = -1 }, { x = 5, y = 4 } )
+            }
+
+        ruleHex3 =
+            { r
+                | anchor = { hexv | col = Quart }
+                , additions =
+                    [ { eqi | col = Secondary } |> rt eqi.centre 120 |> rto 60
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rt eqi.centre -120 |> tr (hexv |> pt 1)
+                    , { eqi | col = Secondary } |> rt eqi.centre 120 |> rto -60 |> tr (hexv |> pt 2)
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rt eqi.centre -120 |> rto -120 |> tr (hexv |> pt 3)
+                    , { eqi | col = Secondary } |> rt eqi.centre 120 |> rto 180 |> tr (hexv |> pt 4)
+                    , { eqi | col = Secondary } |> sz 2 |> sc 0.5 |> rt eqi.centre -120 |> rto 120 |> tr (hexv |> pt 5)
+                    ]
+                , bounds = ( { x = -2, y = -1 }, { x = 5, y = 4 } )
+            }
+
+        ruleTri1 =
+            { r
+                | anchor = { eqi | col = Secondary } |> rto 60
+                , additions =
+                    [ hexv
+                    , { hexv | col = Quart } |> tr (eqi |> pt 2 |> neg |> mul 2)
+                    , { hexv | col = Ternary } |> tr (eqi |> rto 60 |> pt 1 |> mul 2)
+                    ]
+                , rotatable = True
+                , bounds = ( { x = -2, y = -1.5 }, { x = 5, y = 3 } )
+            }
+
+        ruleTri2 =
+            { r
+                | anchor = { eqi | col = Secondary } |> sz 2 |> sc 0.5
+                , additions =
+                    [ hexv |> tr { x = -1, y = 0 }
+                    , { hexv | col = Ternary } |> tr (eqi |> pt 2 |> neg |> mul 2) |> tr { x = 1, y = 0 }
+                    , { hexv | col = Quart } |> tr { x = 1, y = 0 }
+                    ]
+                , rotatable = True
+                , bounds = ( { x = -2, y = -1.5 }, { x = 5, y = 3 } )
             }
     in
     { t
-        | rules = [ ruleHex1, ruleTri1, ruleTri2, ruleHex2 ]
+        | rules = [ ruleHex1, ruleTri1, ruleHex2, ruleTri2, ruleHex3 ]
         , open = [ hexv ]
     }
 
@@ -177,9 +203,6 @@ triHexagonalTess =
 rhombiTriHexagonalTess : Tess
 rhombiTriHexagonalTess =
     let
-        hexRule =
-            { r | anchor = hexv, additions = [ { squ | col = Ternary } |> tr { x = 0, y = -1 } ], bounds = ( { x = -1, y = -1 }, { x = 3, y = 3 } ) }
-
         squRule1 =
             { r
                 | anchor = { squ | col = Ternary }
@@ -204,22 +227,37 @@ rhombiTriHexagonalTess =
         squRule2 =
             { r
                 | anchor = { squ | col = Ternary }
-                , additions = [ hexv |> tr (hexv |> pt 4 |> neg) ]
-                , bounds = ( { x = -1, y = -2 }, { x = 3, y = 3 } )
+                , additions =
+                    [ hexv |> tr (hexv |> pt 4 |> neg)
+                    , hexv |> tr { x = 0, y = 1 }
+                    ]
+                , bounds = ( { x = -1, y = -2 }, { x = 3, y = 5 } )
+            }
+
+        hexRule =
+            { r
+                | anchor = hexv
+                , additions =
+                    [ { squ | col = Ternary } |> tr { x = 0, y = -1 }
+                    , { squ | col = Ternary } |> tr (hexv |> pt 4)
+                    , { squ | col = Ternary } |> rto 120 |> tr (hexv |> pt 2)
+                    , { squ | col = Ternary } |> rto 60 |> tr (hexv |> pt 3)
+                    , { squ | col = Ternary } |> rto -60 |> tr (hexv |> pt 5)
+                    , { squ | col = Ternary } |> rto -120
+                    ]
+                , bounds = ( { x = -1.5, y = -1 }, { x = 4, y = 4 } )
             }
     in
     { t
-        | rules = [ hexRule, squRule1, triRule, squRule2 ]
-        , open = [ hexv ]
+        | rules = [ squRule1, triRule, squRule2, hexRule ]
+        , open = [ { squ | col = Ternary } ]
+        , scale = 31
     }
 
 
 truncatedTriHexagonalTess : Tess
 truncatedTriHexagonalTess =
     let
-        dodRule =
-            { r | anchor = dod, additions = [ { squ | col = Ternary } |> tr (dod |> pt 1) |> tr { x = 0, y = -1 } ], bounds = ( { x = -1, y = -1.5 }, { x = 5, y = 5 } ) }
-
         squRule1 =
             { r
                 | anchor = { squ | col = Ternary }
@@ -246,24 +284,19 @@ truncatedTriHexagonalTess =
                 | anchor = { squ | col = Ternary }
                 , additions =
                     [ dod |> tr ((dod |> pt 8) |> neg)
+                    , dod |> tr { x = 0, y = 1 } |> tr (dod |> pt 1 |> neg)
                     ]
-                , bounds = ( { x = -2, y = -3 }, { x = 5, y = 4 } )
+                , bounds = ( { x = -2, y = -4 }, { x = 5, y = 9 } )
             }
     in
     { t
         | rules =
-            [ dodRule
-            , squRule1
+            [ squRule1
             , hexRule
             , squRule2
             ]
-        , open =
-            [ dod
-            , { squ | col = Ternary } |> tr (dod |> pt 1) |> tr { x = 0, y = -1 }
-            , { squ | col = Ternary } |> rt squ.centre -90 |> rto -30 |> tr (dod |> pt 5)
-            , { squ | col = Ternary } |> rt squ.centre -90 |> rto -150 |> tr (dod |> pt 9)
-            ]
-        , scale = 60
+        , open = [ { squ | col = Ternary } ]
+        , scale = 56
     }
 
 
@@ -337,16 +370,40 @@ snubSquareTess =
         triUp =
             { r
                 | anchor = { eqi | col = Secondary } |> rto 60
-                , additions = [ eqi |> rto -30 |> tr (eqi |> rto 60 |> pt 1) |> tr { x = 0, y = -1 }, eqi |> rto 150 |> tr (eqi |> rto 60 |> pt 1) ]
+                , additions =
+                    [ eqi |> rto -30 |> tr (eqi |> rto 60 |> pt 1) |> tr { x = 0, y = -1 }
+                    , eqi |> rto 150 |> tr (eqi |> rto 60 |> pt 1)
+                    ]
                 , bounds = ( { x = 0, y = -2 }, { x = 1, y = 2 } )
+            }
+
+        triDown =
+            { r
+                | anchor = { eqi | col = Secondary } |> rto 60
+                , additions =
+                    [ eqi |> rto -30 |> tr (eqi |> rto 30 |> pt 2 |> neg)
+                    , eqi |> rto 150 |> tr (eqi |> rto 150 |> pt 1 |> neg) |> tr { x = 1, y = 0 }
+                    ]
+                , bounds = ( { x = -1, y = -1 }, { x = 3, y = 1.5 } )
+            }
+
+        triDown2 =
+            { r
+                | anchor = { eqi | col = Primary } |> rto 60
+                , additions =
+                    [ { eqi | col = Secondary } |> rto -30 |> tr (eqi |> rto 30 |> pt 2 |> neg)
+                    , { eqi | col = Secondary } |> rto 150 |> tr (eqi |> rto 150 |> pt 1 |> neg) |> tr { x = 1, y = 0 }
+                    ]
+                , bounds = ( { x = -1, y = -1 }, { x = 3, y = 1.5 } )
             }
     in
     { t
-        | rules = [ triRight, triUp ]
+        | rules = [ triRight, triUp, triDown, triDown2 ]
         , open =
             [ eqi |> rto -30 |> tr { x = (eqi |> rto -30).centre.x, y = 0 }
             , eqi |> rto 150 |> tr { x = (eqi |> rto -30).centre.x, y = 0 } |> tr { x = 0, y = 1 }
             ]
+        , scale = 25
     }
 
 
@@ -380,7 +437,9 @@ elongatedTriangularTess =
             { r
                 | anchor = { squ | col = Quart }
                 , additions =
-                    [ { eqi | col = Ternary } |> tr { x = 0, y = 1 }
+                    [ { eqi | col = Secondary } |> rto -60 |> tr { x = 0, y = 1 }
+                    , { eqi | col = Ternary } |> tr { x = 0, y = 1 }
+                    , { eqi | col = Secondary } |> rto -60 |> tr { x = 1, y = 1 }
                     ]
                 , rotatable = False
                 , bounds = ( { x = -1, y = 0 }, { x = 3, y = 1 } )
@@ -410,4 +469,5 @@ elongatedTriangularTess =
         | rules = [ squareRule1, squareRule5, squareRule2, squareRule3, squareRule4 ]
         , open = [ squ ]
         , start = { x = 0.5, y = 0 }
+        , scale = 25
     }

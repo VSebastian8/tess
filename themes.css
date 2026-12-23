@@ -27,7 +27,7 @@
   --secondary-color: #fecb09;
   --ternary-color: #feed0d;
   --quart-color: #ff6200;
-  --stroke-color: #ce7c00;
+  --stroke-color: hsl(36, 100%, 45%);
 }
 
 .themeRuby {

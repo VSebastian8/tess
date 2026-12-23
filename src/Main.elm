@@ -66,6 +66,7 @@ type alias Model =
     , animated : Bool
     , downloadData : Html Never
     , stroke : Bool
+    , zoomPosition : Float
     }
 
 
@@ -87,6 +88,7 @@ init { tessellation, categories, theme, strokeCol, primary, secondary, ternary, 
       , animated = False
       , downloadData = a [] [ text "loading" ]
       , stroke = stroke
+      , zoomPosition = 0
       }
     , Cmd.none
     )
@@ -110,6 +112,7 @@ type Msg
     | SetLocal String String
     | RunAnimation
     | ToggleStroke
+    | ZoomChanged String
 
 
 run : msg -> Cmd msg
@@ -169,6 +172,11 @@ update msg model =
                         "true"
                     )
                 )
+            )
+
+        ZoomChanged raw ->
+            ( { model | zoomPosition = String.toFloat raw |> Maybe.withDefault 0 }
+            , Cmd.none
             )
 
 
@@ -397,6 +405,22 @@ colorPicker colorType labelText model =
         ]
 
 
+viewZoomSlider : Model -> Html Msg
+viewZoomSlider model =
+    div [ id "zoomControl" ]
+        [ input
+            [ type_ "range"
+            , Html.Attributes.min "-1"
+            , Html.Attributes.max "1"
+            , Html.Attributes.step "0.2"
+            , value (String.fromFloat model.zoomPosition)
+            , onInput ZoomChanged
+            , Html.Attributes.attribute "aria-label" "Zoom"
+            ]
+            []
+        ]
+
+
 settingsMenu : Model -> Html Msg
 settingsMenu model =
     div
@@ -419,6 +443,7 @@ settingsMenu model =
             [ span [ class "icon", class "overline" ] [ text "v" ]
             , span [ class "tooltip" ] [ text "Download SVG" ]
             ]
+        , viewZoomSlider model
         ]
 
 
@@ -455,7 +480,7 @@ currentSvg model animated w h sz =
             div [] []
 
         Just tess ->
-            showTess { tess | scale = tess.scale * sz } animated w h
+            showTess { tess | scale = tess.scale * sz * (2 ^ model.zoomPosition) } animated w h
 
 
 tessDisplay : Model -> Html msg

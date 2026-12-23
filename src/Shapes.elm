@@ -292,7 +292,7 @@ pri =
 
 flower : Shape
 flower =
-    { poly = { lengths = List.repeat 18 1, angles = List.concat (List.repeat 6 [ 120, 120, -120 ]), rotation = 60, origin = { x = 0, y = 0 } }, col = Primary, dist = hexv.dist, centre = hexv.centre, scale = 0.5 }
+    { poly = { lengths = List.repeat 18 1, angles = List.concat (List.repeat 6 [ 120, 120, -120 ]), rotation = 60, origin = { x = 0, y = 0 } }, col = Primary, dist = hexv.dist + 0.1, centre = hexv.centre, scale = 0.5 }
 
 
 {-| (x, y, z) need to form a correct triangle:

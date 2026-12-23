@@ -1,6 +1,6 @@
 {
   "name": "tess",
-  "version": "1.0.0",
+  "version": "0.6.0",
   "description": "This project contains various procedural svg tessellations (or tilings) implemented in Elm. Now with animations!",
   "main": "app.js",
   "scripts": {

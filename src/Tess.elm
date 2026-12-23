@@ -118,7 +118,7 @@ modify tess p rest =
 
 hugePoly : Shape -> ( Point, Point ) -> Bool
 hugePoly shape ( b1, b2 ) =
-    max b2.x b2.y < shape.scale / 10
+    max b2.x b2.y < shape.scale / 15
 
 
 onScreen : Shape -> ( Point, Point ) -> Bool

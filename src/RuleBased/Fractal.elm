@@ -76,7 +76,7 @@ floretFractalTess =
     { t
         | rules = [ hexa, floret, fractal ]
         , open = [ flower ]
-        , scale = 18
+        , scale = 15
     }
 
 
@@ -241,24 +241,6 @@ kuvinaStarTess =
         bigO =
             ois |> rto -30 |> sc 2.7
 
-        hO =
-            sin (degrees 30) * 2.7
-
-        hP =
-            sin (degrees 30) / (2 * cos (degrees 30))
-
-        rL =
-            1 / (2 * cos (degrees 30))
-
-        sca =
-            hO / (hP + rL + 1)
-
-        tS =
-            2.7 - (2 * cos (degrees 30)) - rL * sca
-
-        tS2 =
-            cos (degrees 30) * 2.7 - 1 - tS - sca / 2
-
         height =
             (bigO |> pt 1).y
 
@@ -268,44 +250,14 @@ kuvinaStarTess =
         prisc =
             height / ((pt 3 pri).y + rosc)
 
-        penta1 =
-            { lengths = [ rosc * prisc, prisc, cos (degrees 30) * 2.7 - 1 - rosc * prisc - (pri |> pt 1).x / 2 * prisc, rosc * prisc, 1 - rosc * prisc ]
-            , angles = [ 120, 90, 120, 120, 90 ]
-            , rotation = 0
-            , origin = { x = 0, y = 0 }
-            }
-
-        penta2 =
-            { lengths = [ 1 - rosc * prisc, rosc * prisc, cos (degrees 30) * 2.7 - 1 - rosc * prisc - (pri |> pt 1).x / 2 * prisc, prisc, rosc * prisc ]
-            , angles = [ 120, 120, 90, 120, 90 ]
-            , rotation = 0
-            , origin = { x = 0, y = 0 }
-            }
-
-        pen1 =
-            { poly = penta1, col = Primary, centre = { x = tS / 2, y = tS / 2 }, dist = tS2 / 2, scale = 1 }
-
-        pen2 =
-            { poly = penta2, col = Primary, centre = { x = tS / 2, y = tS / 2 }, dist = tS2 / 2, scale = 1 }
-
-        back =
-            { r
-                | anchor = bigO
-                , additions = [ { bigO | col = Quart } ]
-                , subdivide = True
-                , bounds = ( { x = -2.5, y = -0.5 }, { x = 5, y = 2 } )
-                , fragment = 0.5
-            }
-
         kuvi =
             { r
                 | anchor = bigO
                 , additions =
-                    [ { pen1 | col = Quart } |> rto -30 |> tr (bigO |> pt 2) |> tr (ois |> rto 180 |> pt 2) |> tr { x = 1, y = 0 }
-                    , { pen2 | col = Quart } |> rto -60 |> tr (bigO |> pt 1) |> tr (ois |> rto 120 |> pt 1) |> tr { x = -1, y = 0 }
-                    , rho |> rto -90 |> sc (rosc * prisc) |> tr (rho |> rto -90 |> sc (rosc * prisc) |> pt 3 |> neg)
-                    , rho |> rto -150 |> sc (rosc * prisc) |> tr { x = 0, y = rosc * prisc }
-                    , { pri | col = Ternary } |> sc prisc |> rto 180 |> tr (bigO |> pt 1.5) |> tr { x = (pri |> sc prisc |> pt 1).x / 2, y = 0 }
+                    [ { bigO | col = Quart, dist = 0 }
+                    , { rho | dist = 0 } |> rto -90 |> sc (rosc * prisc) |> tr (rho |> rto -90 |> sc (rosc * prisc) |> pt 3 |> neg)
+                    , { rho | dist = 0 } |> rto -150 |> sc (rosc * prisc) |> tr { x = 0, y = rosc * prisc }
+                    , { pri | col = Ternary, dist = 0 } |> sc prisc |> rto 180 |> tr (bigO |> pt 1.5) |> tr { x = (pri |> sc prisc |> pt 1).x / 2, y = 0 }
                     , { eqi | col = Secondary } |> rto -90 |> sc (rosc * prisc) |> tr (rho |> rto -150 |> sc (rosc * prisc) |> pt 1)
                     , { eqi | col = Secondary } |> rto -30 |> sc (rosc * prisc) |> tr (rho |> rto -30 |> sc (rosc * prisc) |> pt 1)
                     , { eqi | col = Secondary } |> rto 60 |> sc (rosc * prisc) |> tr (bigO |> pt 2) |> tr { x = 1, y = 0 }
@@ -324,10 +276,9 @@ kuvinaStarTess =
             , triTile2
             , subRule
             , kuvi
-            , back
             ]
         , open = [ eqi ]
-        , scale = 4
+        , scale = 5
     }
 
 
@@ -347,19 +298,20 @@ regularPentagonalTess =
 
         shard : Shape
         shard =
-            { poly = { lengths = [ 1, 1, 1, 1 ], angles = [ 36, 144, 36, 144 ], rotation = 0, origin = { x = 0, y = 0 } }, centre = { x = 0, y = 0 }, col = Quart, dist = 0, scale = 1 }
+            { poly = { lengths = [ 1, 1, 1, 1 ], angles = [ 36, 144, 36, 144 ], rotation = 0, origin = { x = 0, y = 0 } }, centre = { x = 0, y = 0 }, col = Quart, dist = 0.05, scale = 1 }
+
+        small =
+            { pen | col = Ternary } |> sc (((pen |> pt 2).x * 2 - 2) / ((pen |> pt 2).x * 2 - 1))
 
         down =
-            let
-                small =
-                    { pen | col = Ternary } |> sc (((pen |> pt 2).x * 2 - 2) / ((pen |> pt 2).x * 2 - 1))
-            in
             { r
                 | anchor = pen
                 , additions =
                     [ shard |> rto 72 |> tr { x = 1, y = 0 }
+                    , shard |> rto 72 |> tr (shard |> rto 72 |> pt 2 |> neg)
                     , { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 1)
                     , small |> tr { x = 1, y = 0 } |> tr (small |> pt 4 |> neg)
+                    , small |> tr (shard |> rto 72 |> pt 2 |> neg) |> tr (small |> pt 4 |> neg)
                     ]
                 , rotatable = False
                 , bounds = ( { x = -0.5, y = -2 }, { x = 2, y = 4 } )
@@ -370,6 +322,7 @@ regularPentagonalTess =
                 | anchor = pen
                 , additions =
                     [ { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 3) |> tr (pen |> pt 2)
+                    , { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 3) |> tr (pen |> pt 4)
                     ]
                 , rotatable = False
                 , bounds = ( { x = 0, y = -0.5 }, { x = 2, y = 4 } )
@@ -379,7 +332,11 @@ regularPentagonalTess =
             { r
                 | anchor = { pen | col = Secondary } |> rto 180 |> tr (pen |> pt 1)
                 , additions =
-                    [ pen
+                    [ shard |> rto 72 |> tr { x = 1, y = 0 }
+                    , shard |> rto 72 |> tr (shard |> rto 72 |> pt 2 |> neg)
+                    , pen
+                    , small |> tr { x = 1, y = 0 } |> tr (small |> pt 4 |> neg)
+                    , small |> tr (shard |> rto 72 |> pt 2 |> neg) |> tr (small |> pt 4 |> neg)
                     ]
                 , rotatable = False
                 , bounds = ( { x = -0.5, y = -2 }, { x = 2, y = 4 } )

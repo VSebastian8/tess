@@ -1,6 +1,6 @@
 # Tess - Procedural Tilings of the Plane
 
-This project contains various procedural svg tessellations (or tilings) implemented in Elm. Now with animations!
+This project contains various procedural svg tessellations with themes, animations, zooming, and downloading.
 
 <img src ="./assets/logo.svg">
 
@@ -57,3 +57,5 @@ Build for deployment with `npx elm-watch make --optimize`
 |                                                                    |                      _Type 3 Convex Hexagons_                      |                                                                  |
 |       <img src="./assets/fails/square-mess.png" width="200">       |          <img src="./assets/fails/corn.png" width="200">           |         <img src="./assets/fails/ring.png" width="200">          |
 |                          _Squares Galore_                          |                            _Candy Corn_                            |                            _The Ring_                            |
+|       <img src="./assets/fails/hexa spiral.png" width="200">       |         <img src="./assets/fails/tornado.png" width="200">         |       <img src="./assets/fails/infinity.png" width="200">        |
+|                           _Hexa Spiral_                            |                             _Tornado_                              |                            _Infinity_                            |

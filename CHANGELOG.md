@@ -1,14 +1,18 @@
 # Changelog
 
-## v0.6.0 - TBD
+## v0.7.0 - TBD
+
+- `Aperiodic` Tesselations.
+
+## v0.6.0 - 2026-12-23
 
 - Reworked `stroke`.
 - `Fractals`.
 - `Debugging`.
 - `Responsive` UI.
 - `k-Dual Pentagonals`.
-- `Aperiodic` Tesselations.
 - Improved `Rendering`.
+- `Zoom`.
 
 ## v0.5.0 - 2026-05-12
 

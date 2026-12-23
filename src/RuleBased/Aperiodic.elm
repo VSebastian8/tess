@@ -31,24 +31,22 @@ penroseSunTess =
                 , additions = []
                 , bounds = ( { x = 0, y = 0 }, { x = 1, y = 1 } )
             }
-
-        scal =
-            30
     in
     { t
         | rules = [ kiteSub, dartSub ]
         , open =
-            [ hkit |> sc scal
-            , hkit |> rto -36 |> sc scal
-            , hkit |> rto -72 |> sc scal
-            , hkit |> rto -108 |> sc scal
-            , hkit |> rto -144 |> sc scal
-            , hkit |> rto 180 |> sc scal
-            , hkit |> rto 144 |> sc scal
-            , hkit |> rto 108 |> sc scal
-            , hkit |> rto 72 |> sc scal
-            , hkit |> rto 36 |> sc scal
+            [ hkit
+            , hkit |> rto -36
+            , hkit |> rto -72
+            , hkit |> rto -108
+            , hkit |> rto -144
+            , hkit |> rto 180
+            , hkit |> rto 144
+            , hkit |> rto 108
+            , hkit |> rto 72
+            , hkit |> rto 36
             ]
+        , scale = 1
     }
 
 
@@ -68,22 +66,20 @@ penroseStarTess =
                 , additions = []
                 , bounds = ( { x = 0, y = 0 }, { x = 1, y = 1 } )
             }
-
-        scal =
-            10
     in
     { t
         | rules = [ kiteSub, dartSub ]
         , open =
-            [ hdrt |> sc scal
-            , hdrt |> st 1 |> rto -36 |> sc scal
-            , hdrt |> rto -72 |> sc scal
-            , hdrt |> st 1 |> rto -108 |> sc scal
-            , hdrt |> rto -144 |> sc scal
-            , hdrt |> st 1 |> rto 180 |> sc scal
-            , hdrt |> rto 144 |> sc scal
-            , hdrt |> st 1 |> rto 108 |> sc scal
-            , hdrt |> rto 72 |> sc scal
-            , hdrt |> st 1 |> rto 36 |> sc scal
+            [ hdrt |> rto 90
+            , hdrt |> st 1 |> rto 54
+            , hdrt |> rto 18
+            , hdrt |> st 1 |> rto -18
+            , hdrt |> rto -54
+            , hdrt |> st 1 |> rto -90
+            , hdrt |> rto -126
+            , hdrt |> st 1 |> rto -162
+            , hdrt |> rto 162
+            , hdrt |> st 1 |> rto 126
             ]
+        , scale = 0.8
     }

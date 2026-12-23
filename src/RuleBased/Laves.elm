@@ -312,8 +312,12 @@ cairoPentagonalTess =
         leftR =
             { r
                 | anchor = car |> rto 90
-                , additions = [ { car | col = Secondary } |> rto 270 |> tr (car |> rto 90 |> pt 1) ]
-                , bounds = ( { x = -1.25, y = -0.8 }, { x = 2.5, y = 1 } )
+                , additions =
+                    [ { car | col = Secondary } |> rto 270 |> tr (car |> rto 90 |> pt 1)
+                    , { car | col = Ternary } |> rto -30 |> st 3
+                    , { car | col = Quart } |> rto 150 |> st 3 |> tr { x = 0, y = -(car |> pt 1).x }
+                    ]
+                , bounds = ( { x = -1.5, y = -2 }, { x = 3, y = 3.5 } )
             }
 
         rightR =

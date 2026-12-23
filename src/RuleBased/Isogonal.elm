@@ -316,5 +316,5 @@ hexaGyraTess =
     { t
         | rules = [ hexRule, triRule1 ]
         , open = [ hexv ]
-        , scale = 45
+        , scale = 30
     }
